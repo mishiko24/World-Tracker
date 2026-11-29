@@ -11,7 +11,7 @@ export const METRIC_HINTS: Record<string, string> = {
   "Head of state": "The country's formal leader: a monarch or president.",
   "Head of government": "The leader who runs the government: often a prime minister; in presidential systems, the president.",
   "Political stability":
-    "World Bank estimate of how likely the government is to be destabilized or overthrown, including by violence and terrorism. 0 = least stable country, 100 = most stable.",
+    "World Bank estimate of how likely the government is to be destabilized or overthrown from within: unrest, coups, political violence, terrorism. Wars with other countries are not counted. 0–100 scale; gaps of a few points are within the margin of error.",
   // Population
   Population: "People living in the country (mid-year estimate).",
   "Population density": "People per square kilometre of land.",
