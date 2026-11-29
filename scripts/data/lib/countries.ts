@@ -29,6 +29,9 @@ const NAME_OVERRIDES: Record<string, string> = {
   "burma": "MMR",
   "congo (kinshasa)": "COD",
   "congo (brazzaville)": "COG",
+  "congo, dr": "COD", // SIPRI
+  "congo, republic": "COG", // SIPRI
+  "timor leste": "TLS", // SIPRI
   "korea, north": "PRK",
   "korea, republic of": "KOR",
   "korea, south": "KOR",
