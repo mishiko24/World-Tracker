@@ -71,12 +71,12 @@ function newest(series: Map<number, number> | undefined): [number, number] | nul
   return [...(series ?? new Map<number, number>())].sort((a, b) => b[0] - a[0])[0] ?? null;
 }
 
-// Shares are stored as fractions (0.034) or percents (3.4) depending on the sheet: decided from the largest value,
-// which for a share of GDP or of the budget is never above 1 as a fraction and well above 1 as a percent.
+// Shares are stored as fractions (0.034) or percents (3.4) depending on the sheet: decided from the median value
+// (a few percent either way). Not the largest: wartime shares go above 100% of GDP (Kuwait 1991).
 function percentSheet(book: ExcelJS.Workbook, name: string): Series {
   const series = readSheet(book, name, 1);
-  const largest = Math.max(...[...series.values()].flatMap((years) => [...years.values()]));
-  const scale = largest <= 1 ? 100 : 1;
+  const values = [...series.values()].flatMap((years) => [...years.values()]).sort((a, b) => a - b);
+  const scale = values[Math.floor(values.length / 2)] < 0.5 ? 100 : 1;
   console.log(`  "${name}": stored as ${scale === 100 ? "fractions" : "percents"}`);
   for (const years of series.values()) {
     for (const [year, v] of years) {
