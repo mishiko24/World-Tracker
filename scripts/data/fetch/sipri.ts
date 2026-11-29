@@ -19,9 +19,9 @@ export async function fetchSipri(): Promise<void> {
   const page = await fetchText(PAGE, "SIPRI milex page");
   const links = [...new Set([...page.matchAll(/href="([^"]+\.xlsx)"/gi)].map((m) => new URL(m[1], PAGE).href))];
   console.log(`  xlsx links on the milex page: ${links.map((l) => l.split("/").pop()).join(", ")}`);
-  const workbookUrl = links.find((l) => /Milex-data-\d{4}-\d{4}\.xlsx$/i.test(l));
+  const workbookUrl = links.find((l) => /Milex-data-\d{4}-\d{4}[^/]*\.xlsx$/i.test(l));
   if (workbookUrl === undefined) {
-    throw new Error("SIPRI: no SIPRI-Milex-data-YYYY-YYYY.xlsx link on the milex page");
+    throw new Error("SIPRI: no SIPRI-Milex-data-YYYY-YYYY*.xlsx link on the milex page");
   }
   const book = new ExcelJS.Workbook();
   const bytes = await fetchBytes(workbookUrl, "SIPRI workbook");
