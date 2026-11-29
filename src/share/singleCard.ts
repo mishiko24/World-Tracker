@@ -1,7 +1,7 @@
 // One-country share card, 1200x630, in the fight poster's style (comparisonCard.ts):
 //
 //   header  the country's whole flag, darkened, fading in from the left; name, Power Level score and rank
-//   below   the six pillars as bars (left) and three key numbers as tiles (right)
+//   below   the pillars as bars (left; not the SIPRI-based military one) and three key numbers as tiles (right)
 //
 // The country is A (selected), so its color is A's pink-red.
 

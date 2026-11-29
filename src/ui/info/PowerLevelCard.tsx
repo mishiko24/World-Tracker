@@ -9,7 +9,7 @@ import { winner } from "./Compare";
 function tooltip(powerLevel: PowerLevel | null): string | undefined {
   return powerLevel === null
     ? undefined
-    : `World Tracker's own index of national strength: six pillars (economy, resources, population, energy, food, stability), each scored 0–100 against all countries, weighted into one score.\n\nPower Level v${powerLevel.version}`;
+    : `World Tracker's own index of national strength: seven pillars (economy, military, resources, population, energy, food, stability), each scored 0–100 against all countries, weighted into one score.\n\nPower Level v${powerLevel.version}`;
 }
 
 function Title({ powerLevel }: { powerLevel: PowerLevel | null }) {
