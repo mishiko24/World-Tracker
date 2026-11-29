@@ -7,6 +7,7 @@ import { BudgetChart } from "./BudgetChart";
 import { FactRow } from "./FactRow";
 import { dollars, percent, shortNumber } from "./formatData";
 import { METRIC_HINTS } from "./hints";
+import { SipriCredit } from "../SipriCredit";
 import { TrendRow, trendOf, type TrendInput } from "./TrendChart";
 
 interface NumberRowProps {
@@ -232,8 +233,8 @@ function personnelText(p: Military["personnel"]): string | null {
   return p.low === p.high ? shortNumber(p.value) : `${shortNumber(p.low)}–${shortNumber(p.high)}`;
 }
 
-// More spending and more troops count as "stronger" (teal), like the rest of the panel; shares of GDP and of
-// the population have no better.
+// More spending and more troops count as "stronger" (teal), like the rest of the panel; shares of GDP, of the
+// budget and of the population have no better. Spending is SIPRI's: credited under the section (SipriCredit).
 export function MilitarySection({ military, trends, other }: SectionProps & { military: Military }) {
   const b = other?.military;
   const personnel = military.personnel;
@@ -250,6 +251,14 @@ export function MilitarySection({ military, trends, other }: SectionProps & { mi
         better="none"
         trend={trendOf("militarySpending", trends, other, (v) => percent(v))}
       />
+      <NumberRow
+        label="Share of gov. spending"
+        fact={military.spendingGovShare}
+        other={b?.spendingGovShare}
+        format={(v) => percent(v)}
+        mode="points"
+        better="none"
+      />
       <FactRow
         label="Active personnel"
         value={other === null ? personnelText(personnel) : personnel === null ? null : shortNumber(personnel.value)}
@@ -265,6 +274,7 @@ export function MilitarySection({ military, trends, other }: SectionProps & { mi
         format={(v) => v.toFixed(1)}
         better="none"
       />
+      <SipriCredit />
     </>
   );
 }

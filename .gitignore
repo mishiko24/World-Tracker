@@ -5,3 +5,9 @@ dist
 
 # SIPRI data: shown on the site, never redistributed (public repo). Fetched in the workflows: scripts/data/fetch/sipri.ts
 data-private
+# The site's data files are built from data-cache (+ SIPRI) in each deploy: scripts/data/build.ts. Not committed,
+# because they include SIPRI figures. public/data/countries.topo.json (map shapes) is committed.
+public/data/countries
+public/data/summary.json
+public/data/meta.json
+public/data/nearby.json

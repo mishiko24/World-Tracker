@@ -67,17 +67,28 @@ if (!chinaUs.includes('class="hero-card"')) fail("compare/china-vs-united-states
 if ((chinaUs.match(/class="pair"/g) ?? []).length < 15) fail("compare/china-vs-united-states: too few paired rows");
 if (!chinaUs.includes('class="pair-value win"') || !chinaUs.includes('class="pair-gap"')) fail("compare/china-vs-united-states: no winner pill or gap");
 
-// World maps: one per ranking, with its image.
+// World maps: one per ranking, with its image, except SIPRI's (no images of SIPRI figures, src/data/sipri.ts).
 const maps = readdirSync(join(DIST, "map"));
-if (maps.length !== readdirSync(join(DIST, "rank")).length) fail(`${maps.length} map pages for ${readdirSync(join(DIST, "rank")).length} rankings`);
+const rankings = readdirSync(join(DIST, "rank"));
+const sipriRankings = rankings.filter((slug) => readFileSync(join(DIST, "rank", slug, "index.html"), "utf8").includes('class="note sipri"'));
+if (sipriRankings.length < 4) fail(`only ${sipriRankings.length} SIPRI rankings carry the credit: ${sipriRankings.join(", ")}`);
+if (maps.some((slug) => sipriRankings.includes(slug)) || readdirSync(join(DIST, "cards")).some((f) => sipriRankings.some((slug) => f === `map-${slug}.jpg`)))
+  fail("a SIPRI ranking has a map page or map image");
+if (maps.length !== rankings.length - sipriRankings.length) fail(`${maps.length} map pages for ${rankings.length - sipriRankings.length} non-SIPRI rankings`);
+for (const slug of sipriRankings) {
+  if (readFileSync(join(DIST, "rank", slug, "index.html"), "utf8").includes(`map/${slug}/`)) fail(`rank/${slug}: links to a map page`);
+}
 const wheatMap = readFileSync(join(DIST, "map/wheat-production/index.html"), "utf8");
 if (!wheatMap.includes('class="hero-card"') || !wheatMap.includes("cards/map-wheat-production.jpg")) fail("map/wheat-production: no map image");
 
 // Country pages: world rankings and then-and-now sections.
 const usPage = readFileSync(join(DIST, "country/united-states/index.html"), "utf8");
 if (!usPage.includes("<h2>World rankings</h2>") || !usPage.includes("<h2>Then and now</h2>")) fail("country/united-states: rankings or then-and-now missing");
-if (!/<h2>Military<\/h2>.*Active personnel/s.test(usPage)) fail("country/united-states: military section missing");
+if (!/<h2>Military<\/h2>.*Active personnel.*sipri\.org\/about\/terms-and-conditions.*<\/section>/s.test(usPage)) fail("country/united-states: military section or its SIPRI credit missing");
+if (!/<h2>Military<\/h2>.*class="note sipri"/s.test(chinaUs)) fail("compare/china-vs-united-states: SIPRI credit missing under Military");
 if (!existsSync(join(DIST, "rank/military-spending-usd/index.html"))) fail("no military spending ranking page");
+// The US is #1 in military spending: its rankings (same as the "World rankings" share card) must still skip SIPRI's.
+if (/<h2>World rankings<\/h2>(?:(?!<\/section>).)*rank\/military-/s.test(usPage)) fail("country/united-states: SIPRI figures in the world rankings");
 if (!/<h2>Trade<\/h2>.*Top exports/s.test(usPage)) fail("country/united-states: trade section missing");
 if (!existsSync(join(DIST, "map/exports/index.html"))) fail("no exports map page");
 

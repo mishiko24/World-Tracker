@@ -1,14 +1,18 @@
-// Power Level v2: World Tracker's own 0-100 index of a country's weight in the world.
+// Power Level: World Tracker's own 0-100 index of a country's weight in the world.
 // Computed from all countries at once in build.ts, because every indicator is scaled relative to the world.
 //
 // Pillars (weights) and indicators (weights inside the pillar):
-//   economy    40%  GDP 0.4, total GDP at PPP 0.25, GDP per capita at PPP 0.15,
+//   economy    35%  GDP 0.4, total GDP at PPP 0.25, GDP per capita at PPP 0.15,
 //                   real growth 0.1, inflation 0.05 (closer to 2% is better), government debt 0.05 (lower is better)
-//   resources  15%  importance-weighted world shares of production (0.6) and reserves (0.4)
-//   population 15%  population 0.6, working-age share 0.2, life expectancy 0.2
-//   energy     15%  electricity generation 0.7, generation per person 0.3
-//   food       10%  importance-weighted world shares of staple food production
+//   military   15%  military spending in US$ 0.8 (SIPRI), active personnel 0.2 (Factbook)
+//   resources  12%  importance-weighted world shares of production (0.6) and reserves (0.4)
+//   population 13%  population 0.6, working-age share 0.2, life expectancy 0.2
+//   energy     12%  electricity generation 0.7, generation per person 0.3
+//   food        8%  importance-weighted world shares of staple food production
 //   stability   5%  World Bank WGI political stability score (0-100), nothing else
+//
+// The military pillar comes from SIPRI figures: the score is ours, but its inputs may not be redistributed, so
+// share images show the total but not the military pillar's own score (src/data/sipri.ts).
 //
 // v1 -> v2 (Nov 2026): stability was debt + inflation, which ranked Russia above the US and rewarded countries
 // with no debt data. Economic indicators now all sit in the economy pillar.
@@ -27,12 +31,13 @@
 
 import { PILLAR_WEIGHTS, type CountryData, type PillarId, type PowerLevel } from "../../src/data/countryData.ts";
 
-export const POWER_LEVEL_VERSION = 4;
+export const POWER_LEVEL_VERSION = 5;
 
 // v2 -> v3 (Nov 2026): places with data for fewer than MIN_PILLARS pillars aren't scored. With few pillars one
 // number swung the score (Monaco 15 -> 25 from a single year of 8.5% growth).
 // v3 -> v4: 4 -> 5 pillars; with 4, Monaco and other microstates were still scored on thin data. Don't force a score.
-const MIN_PILLARS = 5;
+// v4 -> v5 (Nov 2026): military pillar (7 pillars); still at most one missing.
+const MIN_PILLARS = 6;
 
 // Fixed ranges (not relative to the world), so one outlier like 200% inflation doesn't squash everyone else.
 const growthScore = (g: number) => clamp01((g + 5) / 13); // -5% or worse = 0, +8% or better = 1
@@ -208,6 +213,8 @@ export function computePowerLevels(
       "linear",
     ),
     twh: sizeScaler(all.map(twh)),
+    militaryUsd: sizeScaler(all.map((d) => d.military.spendingUsd?.value ?? null)),
+    personnel: sizeScaler(all.map((d) => d.military.personnel?.value ?? null)),
     kwhPerPerson: scaler(all.map(kwhPerPerson), "log"),
     resources: shareScaler(all.map(resourceRaw)),
     food: shareScaler(all.map(foodRaw)),
@@ -248,6 +255,10 @@ export function computePowerLevels(
                 weight: 0.05,
               },
             ]),
+      military: combine([
+        { value: s.militaryUsd(d.military.spendingUsd?.value ?? null), weight: 0.8 },
+        { value: s.personnel(d.military.personnel?.value ?? null), weight: 0.2 },
+      ]),
       resources: s.resources(resourceRaw(d)),
       population: combine([
         { value: s.population(pop(d)), weight: 0.6 },

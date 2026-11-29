@@ -35,8 +35,13 @@ import { colorScale, mappableGroups, type ColorScale, type MappableGroup } from 
 import { valueWithUnit, worldRanks } from "../../src/data/rankings";
 import { changeText, thenNowRows } from "../../src/share/thenNowCard";
 import { comparePagePath, countryPagePath, G20, isNearby, slugOf, type Nearby } from "../../src/data/sitePages";
+import { isSipriColumn, SIPRI_CREDIT, SIPRI_DATABASE_URL, SIPRI_TERMS_URL } from "../../src/data/sipri";
 import { escape, inWords, page, rootFrom } from "./html";
 import { notFoundPage } from "./notFound";
+
+// SIPRI's credit and terms, under every table with SIPRI figures (src/data/sipri.ts, condition 3).
+const SIPRI_NOTE_TEXT = `<a href="${SIPRI_DATABASE_URL}">${escape(SIPRI_CREDIT)}</a>. Shown by permission, not for reuse: <a href="${SIPRI_TERMS_URL}">SIPRI terms and conditions</a>.`;
+const SIPRI_NOTE = `<p class="note sipri">${SIPRI_NOTE_TEXT}</p>`;
 
 // Comparison pages exist for every pair that includes one of these (the pairs people search for).
 export type CardJob =
@@ -102,6 +107,7 @@ export function buildPages(dist: string): { cards: CardJob[]; pages: number } {
       const path = `rank/${column.slug}/`;
       write(dist, path, rankPage(site, column, path));
       paths.push(path);
+      if (isSipriColumn(column.id)) continue; // no map image of SIPRI figures (src/data/sipri.ts)
       const mapPath = `map/${column.slug}/`;
       const mapCard = `cards/map-${column.slug}.jpg`;
       cards.push({ file: mapCard, map: column.id });
@@ -354,8 +360,9 @@ function countryPage(site: Site, d: CountryData): string {
     ["Military spending", m.spendingUsd === null ? null : withYear(dollars(m.spendingUsd.value), m.spendingUsd)],
     ["Spending per person", num(m.spendingPerPerson, (v) => `$${fullNumber(v)}`)],
     ["Spending, % of GDP", num(m.spending, (v) => percent(v))],
+    ["Spending, % of government spending", num(m.spendingGovShare, (v) => percent(v))],
     ["Active personnel", m.personnel === null ? null : withYear(m.personnel.low === m.personnel.high ? fullNumber(m.personnel.value) : `${fullNumber(m.personnel.low)}–${fullNumber(m.personnel.high)}`, m.personnel)],
-  ])}${m.personnel === null ? "" : `<p class="note">${escape(m.personnel.note)}. CIA World Factbook estimates.</p>`}</section>`);
+  ])}${m.personnel === null ? "" : `<p class="note">Personnel: ${escape(m.personnel.note)}. CIA World Factbook estimates.</p>`}${SIPRI_NOTE}</section>`);
 
   const resources = d.resources.filter((r) => r.production !== null || r.reserves !== null);
   if (resources.length > 0) {
@@ -417,7 +424,7 @@ interface Metric {
 }
 
 // Comparison page rows, by section, same rules as the app's comparison panel (src/ui/info/Compare.tsx).
-const METRIC_GROUPS: { title: string; metrics: Metric[] }[] = [
+const METRIC_GROUPS: { title: string; metrics: Metric[]; note?: string }[] = [
   {
     title: "Power Level",
     metrics: [
@@ -431,6 +438,7 @@ const METRIC_GROUPS: { title: string; metrics: Metric[] }[] = [
         }),
       ),
     ],
+    note: `<p class="note">The Military pillar is scored from SIPRI spending figures. ${SIPRI_NOTE_TEXT}</p>`,
   },
   {
     title: "Population",
@@ -480,8 +488,10 @@ const METRIC_GROUPS: { title: string; metrics: Metric[] }[] = [
       { label: "Military spending", get: (d) => d.military.spendingUsd?.value ?? null, format: dollars },
       { label: "Spending per person", get: (d) => d.military.spendingPerPerson?.value ?? null, format: (v) => `$${fullNumber(v)}` },
       { label: "Spending (% of GDP)", get: (d) => d.military.spending?.value ?? null, format: (v) => percent(v), better: "none", mode: "points" },
+      { label: "Spending (% of gov. spending)", get: (d) => d.military.spendingGovShare?.value ?? null, format: (v) => percent(v), better: "none", mode: "points" },
       { label: "Active personnel", get: (d) => d.military.personnel?.value ?? null, format: fullNumber },
     ],
+    note: SIPRI_NOTE,
   },
   {
     title: "Government and energy",
@@ -522,7 +532,7 @@ function comparePage(site: Site, a: CountryData, b: CountryData, path: string, i
       .filter((r) => r.va !== null || r.vb !== null)
       .map((r) => pairRow(r.m, r.va, r.vb))
       .join("");
-    return rows === "" ? "" : `<section class="pairs"><h2>${escape(group.title)}</h2>${rows}</section>`;
+    return rows === "" ? "" : `<section class="pairs"><h2>${escape(group.title)}</h2>${rows}${group.note ?? ""}</section>`;
   }).join("");
 
   const la = a.powerLevel;
@@ -578,10 +588,11 @@ function rankPage(site: Site, column: NumberColumn, path: string): string {
     body:
       `<h1>Countries by ${escape(label)}</h1><p class="lead">${ranked.length} countries, highest first. Latest available year for each country.</p>` +
       `<a class="cta" href="${root}?view=list&amp;sort=${column.id}.desc">Open this ranking in the interactive list</a> ` +
-      `<a class="cta secondary" href="${root}map/${column.slug}/">See it on a world map</a>` +
+      (isSipriColumn(column.id) ? "" : `<a class="cta secondary" href="${root}map/${column.slug}/">See it on a world map</a>`) +
       `<table class="list ranking"><thead><tr><th>#</th><th>Country</th><th>${escape(label)}</th></tr></thead><tbody>${ranked
         .map((r, i) => `<tr><td>${i + 1}</td><td>${countryLink(site, root, r.d.id)}</td><td>${escape(column.format(r.value))}</td></tr>`)
-        .join("")}</tbody></table>`,
+        .join("")}</tbody></table>` +
+      (isSipriColumn(column.id) ? SIPRI_NOTE : ""),
   });
 }
 
@@ -629,7 +640,10 @@ function hubPage(site: Site): string {
         .map(
           (g) =>
             `<h3>${escape(g.group.label)}</h3><ul class="link-grid">${g.columns
-              .map((c) => `<li><a href="${root}rank/${c.slug}/">Countries by ${escape(c.fullLabel)}</a> · <a href="${root}map/${c.slug}/">map</a></li>`)
+              .map(
+                (c) =>
+                  `<li><a href="${root}rank/${c.slug}/">Countries by ${escape(c.fullLabel)}</a>${isSipriColumn(c.id) ? "" : ` · <a href="${root}map/${c.slug}/">map</a>`}</li>`,
+              )
               .join("")}</ul>`,
         )
         .join("")}</section>` +

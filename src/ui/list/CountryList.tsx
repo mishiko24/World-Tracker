@@ -12,6 +12,7 @@ import type { CountrySummary } from "../../data/countryData";
 import { useDataMeta } from "../../data/useDataMeta";
 import { allColumns, columnGroups, type Column, type ColumnGroup } from "./columns";
 import { METRIC_HINTS } from "../info/hints";
+import { SIPRI_COLUMNS, SIPRI_CREDIT, SIPRI_TERMS_URL } from "../../data/sipri";
 import { DEFAULT_SORT, nextSort, sortRows, type Sort } from "./sort";
 
 interface CountryListProps {
@@ -118,6 +119,11 @@ export function CountryList(props: CountryListProps) {
                     <span className="group-toggle">−</span>
                     {g.label}
                   </button>
+                  {g.columns.some((c) => SIPRI_COLUMNS.has(c.id)) && (
+                    <a className="group-credit" href={SIPRI_TERMS_URL} target="_blank" rel="noreferrer" title={SIPRI_CREDIT}>
+                      Spending: SIPRI · terms
+                    </a>
+                  )}
                 </th>
               ) : (
                 <th key={g.id} rowSpan={2} className="group-strip group-start" onClick={() => toggle(g)} title={`Show the ${g.label} columns`}>

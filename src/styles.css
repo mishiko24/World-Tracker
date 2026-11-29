@@ -461,6 +461,34 @@ button {
   gap: 6px;
 }
 
+/* SIPRI's credit and terms (SipriCredit.tsx): visible wherever SIPRI figures are shown */
+.sipri-credit {
+  margin: 10px 0 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--glass);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.sipri-credit a {
+  color: var(--text-soft);
+}
+
+.map-key .sipri-credit {
+  margin: 8px 0 0;
+  padding: 0;
+  background: none;
+}
+
+.group-credit {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
 /* A source's own words under a row (e.g. the Factbook's personnel sentence) */
 .fact-note {
   margin: 0;

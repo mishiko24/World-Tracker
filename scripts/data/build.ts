@@ -30,11 +30,12 @@ import { STAPLES } from "../../src/data/countryData.ts";
 import type { TradeGroupId } from "../../src/data/trade.ts";
 import { productName } from "../../src/data/tradeNames.ts";
 import { loadCountries } from "./lib/countries.ts";
-import { lastFullYear, readCache } from "./lib/io.ts";
+import { lastFullYear, PRIVATE_CACHE_DIR, readCache } from "./lib/io.ts";
 import { computeNearby } from "./nearby.ts";
 import { computePowerLevels, POWER_LEVEL_VERSION } from "./powerLevel.ts";
 import type { BudgetEntry } from "./fetch/budget.ts";
 import type { EiaEntry } from "./fetch/eia.ts";
+import type { SipriEntry } from "./fetch/sipri.ts";
 import type { TradeEntry } from "./fetch/trade.ts";
 import type { FossilReservesEntry } from "./fetch/fossilReserves.ts";
 import type { EnergyEntry } from "./fetch/energy.ts";
@@ -64,6 +65,8 @@ const faostat = readCache<FaoEntry>("faostat").byCountry;
 const energy = readCache<EnergyEntry>("energy").byCountry;
 const budgets = readCache<BudgetEntry>("budget").byCountry;
 const trades = readCache<TradeEntry>("trade").byCountry;
+// SIPRI: never committed (data-private/, fetched in each workflow that builds). Locally: a stand-in file.
+const sipri = readCache<SipriEntry>("sipri", PRIVATE_CACHE_DIR).byCountry;
 const nameOf = new Map(loadCountries().map((c) => [c.id, c.name])); // trade partners
 
 // World Bank keeps a country's last value forever (Germany's central government debt is from 1990).
@@ -174,27 +177,25 @@ function buildBudget(id: string): Budget | null {
   };
 }
 
-// Factbook spending older than this many years before the newest Factbook year is not current any more.
+// SIPRI spending older than this many years before SIPRI's newest year is not current any more.
 const MILITARY_MAX_AGE_YEARS = 3;
-const newestSpendingYear = Math.max(...Object.values(factbook).flatMap((f) => f.militarySpending.map(([year]) => year)));
+const newestSipriYear = Math.max(...Object.values(sipri).flatMap((e) => e.usd.map(([year]) => year)));
+const TRENDS_FROM_YEAR = 2000; // same start as the World Bank trends
+
+function current(point: [number, number] | null | undefined): NumberFact | null {
+  return point === null || point === undefined || point[0] < newestSipriYear - MILITARY_MAX_AGE_YEARS
+    ? null
+    : { value: point[1], year: point[0], source: "sipri" };
+}
 
 function buildMilitary(id: string, population: Population): Military {
-  const f = factbook[id];
-  const history = f?.militarySpending ?? [];
-  const latest = history.at(-1);
-  if (latest === undefined || latest[0] < newestSpendingYear - MILITARY_MAX_AGE_YEARS) {
-    return { spending: null, spendingUsd: null, spendingPerPerson: null, ...personnelFacts(f?.personnel ?? null, population) };
-  }
-  // In dollars: the newest year the World Bank also has a GDP for (2025 estimates come before 2025 GDP).
-  const gdpByYear = worldbank[id]?.gdpByYear ?? {};
-  const withGdp = history.findLast(([year]) => gdpByYear[String(year)] !== undefined);
-  const usd = withGdp && { value: (withGdp[1] / 100) * gdpByYear[String(withGdp[0])], year: withGdp[0], source: "factbook" as const };
-  const people = population.total?.value;
+  const s = sipri[id];
   return {
-    spending: { value: latest[1], year: latest[0], source: "factbook" },
-    spendingUsd: usd ?? null,
-    spendingPerPerson: usd && people !== undefined ? { ...usd, value: usd.value / people } : null,
-    ...personnelFacts(f?.personnel ?? null, population),
+    spendingUsd: current(s?.usd.at(-1)),
+    spending: current(s?.gdpShare.at(-1)),
+    spendingPerPerson: current(s?.perCapita),
+    spendingGovShare: current(s?.govShare),
+    ...personnelFacts(factbook[id]?.personnel ?? null, population),
   };
 }
 
@@ -315,7 +316,7 @@ const all: CountryData[] = [];
 for (const c of countries) {
   const population = buildPopulation(c.id);
   const military = buildMilitary(c.id, population);
-  const spendingHistory = factbook[c.id]?.militarySpending ?? [];
+  const spendingHistory = (sipri[c.id]?.gdpShare ?? []).filter(([year]) => year >= TRENDS_FROM_YEAR);
   all.push({
     id: c.id,
     name: c.name,
@@ -330,7 +331,7 @@ for (const c of countries) {
     agriculture: buildAgriculture(c.id),
     power: buildPower(c.id),
     // No freshness rule for World Bank trends: old years are the point of a trend. Military spending history
-    // only when the latest figure is current (otherwise the chart would end years ago without saying why).
+    // (SIPRI) only when the latest figure is current (otherwise the chart would end years ago without saying why).
     trends: {
       ...(worldbank[c.id]?.trends ?? {}),
       ...(military.spending !== null && spendingHistory.length > 1 ? { militarySpending: spendingHistory } : {}),
@@ -384,6 +385,7 @@ function summaryOf(d: CountryData): CountrySummary {
     militarySpending: d.military.spending?.value ?? null,
     militarySpendingUsd: d.military.spendingUsd === null ? null : Number(d.military.spendingUsd.value.toPrecision(6)),
     militaryPerPerson: d.military.spendingPerPerson === null ? null : Number(d.military.spendingPerPerson.value.toPrecision(4)),
+    militaryGovShare: d.military.spendingGovShare === null ? null : Number(d.military.spendingGovShare.value.toPrecision(4)),
     militaryPersonnel: d.military.personnel?.value ?? null,
     militaryPerThousand: d.military.personnelPer1000 === null ? null : Number(d.military.personnelPer1000.value.toPrecision(4)),
     electricityTwh: d.power.generation?.totalTwh ?? null,
@@ -482,7 +484,8 @@ for (const [label, pick] of coverage) {
   console.log(`  ${label.padEnd(30)} ${String(have.length).padStart(3)}/${all.length}  missing: ${shown}`);
 }
 
-// Power Level calibration view: top 30 with pillar scores.
+// Power Level calibration view: top 30 with pillar scores. The military pillar stays out: it is made from SIPRI
+// figures, and the deploy log is public (src/data/sipri.ts).
 console.log("\nPower Level top 30 (score | econ res pop energy food stab):");
 for (const d of [...all].filter((d) => d.powerLevel).sort((a, b) => b.powerLevel!.score - a.powerLevel!.score).slice(0, 30)) {
   const p = d.powerLevel!.pillars;

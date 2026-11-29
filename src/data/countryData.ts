@@ -19,7 +19,8 @@ export type SourceId =
   | "ember"
   | "eurostat"
   | "oecd"
-  | "baci";
+  | "baci"
+  | "sipri";
 
 export interface SourceInfo {
   short: string; // shown next to every value
@@ -36,6 +37,12 @@ export const SOURCES: Record<SourceId, SourceInfo> = {
     license: "CC BY 4.0",
   },
   wikidata: { short: "Wikidata", name: "Wikidata", url: "https://www.wikidata.org", license: "CC0 (public domain)" },
+  sipri: {
+    short: "SIPRI",
+    name: "Information from the Stockholm International Peace Research Institute (SIPRI) Military Expenditure Database",
+    url: "https://doi.org/10.55163/CQGC9685",
+    license: "Shown by permission of SIPRI; not for reuse (see SIPRI's terms and conditions)",
+  },
   factbook: {
     short: "Factbook",
     name: "CIA World Factbook (final edition)",
@@ -205,12 +212,13 @@ export interface TradePartner {
   usd: number;
 }
 
-// CIA World Factbook estimates (final edition, 2025). Spending older than the Factbook's newest years is left out
-// (Ukraine's last figure is from before the 2022 invasion).
+// Spending: SIPRI Military Expenditure Database, shown by permission and never in shareable images or exports
+// (src/data/sipri.ts lists the SIPRI fields). Personnel: CIA World Factbook estimates (final edition, 2025).
 export interface Military {
+  spendingUsd: NumberFact | null; // current US dollars
   spending: NumberFact | null; // percent of GDP
-  spendingUsd: NumberFact | null; // spending % × World Bank GDP of the same year
-  spendingPerPerson: NumberFact | null; // spendingUsd / population, US dollars
+  spendingPerPerson: NumberFact | null; // current US dollars
+  spendingGovShare: NumberFact | null; // percent of general government spending
   personnel: Personnel | null;
   personnelPer1000: NumberFact | null; // active personnel per 1,000 people
 }
@@ -274,16 +282,17 @@ export interface Power {
 }
 
 // Power Level: World Tracker's own index (method: scripts/data/powerLevel.ts). Scores are 0-100.
-export type PillarId = "economy" | "resources" | "population" | "energy" | "food" | "stability";
+export type PillarId = "economy" | "military" | "resources" | "population" | "energy" | "food" | "stability";
 
 // Pillar weights in the total score (sum 1). Used by the pipeline (scripts/data/powerLevel.ts) and shown on the
 // Sources & method page, so the page can't drift from the formula.
 export const PILLAR_WEIGHTS: Record<PillarId, number> = {
-  economy: 0.4,
-  resources: 0.15,
-  population: 0.15,
-  energy: 0.15,
-  food: 0.1,
+  economy: 0.35,
+  military: 0.15,
+  resources: 0.12,
+  population: 0.13,
+  energy: 0.12,
+  food: 0.08,
   stability: 0.05,
 };
 
@@ -326,9 +335,10 @@ export const STAPLES = [
 export type StapleId = (typeof STAPLES)[number]["id"];
 
 // Display order and names (info panel, share cards).
-export const PILLAR_ORDER: PillarId[] = ["economy", "resources", "population", "energy", "food", "stability"];
+export const PILLAR_ORDER: PillarId[] = ["economy", "military", "resources", "population", "energy", "food", "stability"];
 export const PILLAR_LABELS: Record<PillarId, string> = {
   economy: "Economy",
+  military: "Military",
   resources: "Resources",
   population: "Population",
   energy: "Energy",
@@ -360,7 +370,7 @@ export interface CountryData {
   trends: Trends; // yearly history of some numbers, for the trend charts
 }
 
-// Yearly values since TRENDS_FROM_YEAR (World Bank; military spending: Factbook), oldest first. A missing key = no history for that number.
+// Yearly values since TRENDS_FROM_YEAR (World Bank; military spending: SIPRI), oldest first. A missing key = no history for that number.
 export type TrendKey =
   | "population"
   | "lifeExpectancy"
@@ -371,7 +381,7 @@ export type TrendKey =
   | "growth"
   | "inflation"
   | "electricityAccess"
-  | "militarySpending"; // % of GDP, Factbook (from 2017 at most)
+  | "militarySpending"; // % of GDP, SIPRI
 export type TrendPoint = [year: number, value: number];
 export type Trends = Partial<Record<TrendKey, TrendPoint[]>>;
 
@@ -404,6 +414,7 @@ export interface CountrySummary {
   militarySpending: number | null; // % of GDP
   militarySpendingUsd: number | null;
   militaryPerPerson: number | null; // spending per person, US dollars
+  militaryGovShare: number | null; // % of government spending
   militaryPersonnel: number | null; // active, middle of the Factbook's range
   militaryPerThousand: number | null; // active personnel per 1,000 people
   electricityTwh: number | null; // electricity generated per year

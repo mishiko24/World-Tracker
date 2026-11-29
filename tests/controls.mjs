@@ -295,6 +295,7 @@ const budgetRow = await compareRow("Health");
 check("budget: Spain vs France health share compared, no winner", budgetRow !== null && !budgetRow.aWins && !budgetRow.bWins && budgetRow.diff.includes("pp"), JSON.stringify(budgetRow));
 const shareRow = await compareRow("Share of GDP");
 check("military: share of GDP has no winner", shareRow !== null && !shareRow.aWins && !shareRow.bWins && shareRow.diff.includes("pp"), JSON.stringify(shareRow));
+check("military: SIPRI credit and terms under the section", (await page.$('aside.panel-right .sipri-credit a[href="https://www.sipri.org/about/terms-and-conditions"]')) !== null);
 await page.click("aside.panel-right .collapsible-header >> text=Government");
 const govLines = await page.$$eval("aside.panel-right .fact.compared-text", (rows) => rows[0].querySelectorAll(".compared-line").length);
 check("government rows show both countries", govLines === 2);
@@ -391,8 +392,9 @@ await page.waitForSelector(".country-list tbody tr");
 check("list view hides the map", await page.$eval("canvas", (c) => getComputedStyle(c).visibility === "hidden"));
 // A collapsed group's strip shows only "+"; its name is in the tooltip.
 const groupNames = await page.$$eval(".country-list tr.group-row th:not(.name-column)", (els) =>
-  els.map((e) => (e.classList.contains("group-strip") ? e.title.replace(/^Show the | columns$/g, "") : e.textContent.replace("−", "").trim())),
+  els.map((e) => (e.classList.contains("group-strip") ? e.title.replace(/^Show the | columns$/g, "") : e.querySelector("button").textContent.replace("−", "").trim())),
 );
+check("list view: SIPRI credit and terms on the Military group only", (await page.$$eval(".country-list .group-credit", (els) => els.map((e) => e.closest("th").querySelector("button").textContent))).join("|") === "−Military");
 check(
   "list view column groups",
   groupNames.join("|") === "Power Level|Government|Population|Economy|Government budget|Military|Trade|Resources: production|Resources: reserves|Agriculture|Power generation",
@@ -454,12 +456,12 @@ const scoreText = await page.textContent(".power-card .power-score");
 const spainLevel = (await (await fetch(`${URL}data/countries/ESP.json`)).json()).powerLevel;
 check("Power Level card shows score", scoreText.startsWith(spainLevel.score.toFixed(1)), scoreText);
 check("Power Level card shows rank", (await page.textContent(".power-rank")).includes(`#${spainLevel.rank}`));
-check("six pillar bars", (await page.$$(".power-card .pillar")).length === 6);
+check("seven pillar bars", (await page.$$(".power-card .pillar")).length === 7);
 await page.goto(`${URL}?c=ESP&vs=FRA`);
 await page.waitForSelector(".power-card.comparing");
 check(
   "Power Level compares in compare mode: two scores, two bars per pillar",
-  (await page.$$(".power-card.comparing .pillar-bar")).length === 12 && (await page.$$(".power-side")).length === 2,
+  (await page.$$(".power-card.comparing .pillar-bar")).length === 14 && (await page.$$(".power-side")).length === 2,
 );
 await page.goto(URL);
 await page.waitForSelector("canvas");
@@ -491,6 +493,13 @@ check("share map links to its map page", (await page.textContent(".share-link"))
 await page.keyboard.press("Escape");
 await page.click('.map-key button[title="Back to map colors"]');
 check("closing the key restores map colors", (await page.$(".map-key")) === null && near(await pixel(...chinaPoint), beforeHeat));
+// SIPRI figures can be mapped but not shared: credit and terms instead of the Share button.
+await page.goto(`${URL}?map=militarySpendingUsd`);
+await page.waitForSelector(".map-key");
+check(
+  "SIPRI map: no Share map button, credit and terms shown",
+  (await page.$(".map-key button:has-text('Share map')")) === null && (await page.$('.map-key .sipri-credit a[href="https://www.sipri.org/about/terms-and-conditions"]')) !== null,
+);
 await page.evaluate(() => localStorage.clear());
 
 // ---------- shareable links + search ----------
@@ -512,7 +521,7 @@ await page.waitForFunction(() => !document.querySelector(".share-link").textCont
 check("share link is the comparison page", (await page.textContent(".share-link")).endsWith("/compare/japan-vs-south-korea/"), await page.textContent(".share-link"));
 // One card per info panel section when comparing.
 const sectionTabs = await page.$$eval(".card-tabs button", (els) => els.map((e) => e.textContent).join("|"));
-check("comparison card per section", sectionTabs === "Power Level|Government|Population|Economy|Military|Trade|Resources|Agriculture|Power generation", sectionTabs);
+check("comparison card per section, none for SIPRI's Military", sectionTabs === "Power Level|Government|Population|Economy|Trade|Resources|Agriculture|Power generation", sectionTabs);
 await page.click(".card-tabs button >> text=Economy");
 await page.waitForFunction(() => document.querySelector(".share-actions a[download]")?.getAttribute("download") === "world-tracker-jpn-vs-kor-economy.png");
 check("economy comparison card", true);
@@ -667,6 +676,7 @@ await page.waitForSelector(".power-card.comparing");
 await page.click("aside.panel-right .collapsible-header >> text=Economy");
 await page.click("aside.panel-right .trend-toggle >> text=GDP per capita (PPP)");
 check("comparison trend: both countries' lines", (await page.$$("aside.panel-right .trend-line.a, aside.panel-right .trend-line.b")).length === 2);
+await page.$eval(".trend-svg", (el) => el.scrollIntoView({ block: "center" }));
 const chart = await (await page.$(".trend-svg")).boundingBox();
 await page.mouse.move(chart.x + chart.width * 0.2, chart.y + chart.height / 2);
 const hovered = await page.textContent(".trend-year");
@@ -789,7 +799,8 @@ await page.waitForFunction(() => !document.querySelector(".facts-strip .value").
 const meta = await (await fetch(`${URL}data/meta.json`)).json();
 check("Power Level link opens the method section", page.url().endsWith("about.html#power-level"), page.url());
 check("about page shows the data date", (await page.textContent(".facts-strip")).includes(String(Number(meta.builtAt.slice(8)))), meta.builtAt);
-check("about page lists the six pillar weights", (await page.$$("#power-level + p + table tbody tr")).length === 6);
+check("about page lists the seven pillar weights", (await page.$$("#power-level + p + table tbody tr")).length === 7);
+check("about page links SIPRI's terms", (await page.$('a.terms[href="https://www.sipri.org/about/terms-and-conditions"]')) !== null);
 
 await browser.close();
 server?.kill();

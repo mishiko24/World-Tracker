@@ -9,6 +9,8 @@ import { heatGradientCss } from "../map/heatColors";
 import type { MapType } from "../map/mapTypes";
 import { Flag } from "./Flag";
 import { MapShareDialog } from "./MapShareDialog";
+import { isSipriColumn } from "../data/sipri";
+import { SipriCredit } from "./SipriCredit";
 
 interface MapKeyProps {
   scale: ColorScale;
@@ -60,10 +62,13 @@ export function MapKey({ scale, mapType, countries, onSelect, onClose }: MapKeyP
           {topOpen ? "Hide top 10" : "Top 10"}
         </button>
         <span className="map-key-source">{scale.ranked.length} countries · {scale.group.sources}</span>
-        <button className="secondary-button small" onClick={() => setSharing(true)}>
-          Share map
-        </button>
+        {!isSipriColumn(scale.column.id) && (
+          <button className="secondary-button small" onClick={() => setSharing(true)}>
+            Share map
+          </button>
+        )}
       </div>
+      {isSipriColumn(scale.column.id) && <SipriCredit />}
       {sharing && <MapShareDialog scale={scale} countries={countries} onClose={() => setSharing(false)} />}
     </div>
   );

@@ -2,7 +2,8 @@
 // that looks wrong. Run by the data workflow after every refresh (report lands in the run's summary page), and
 // read by the monthly audit scheduled task, which checks flagged values against the sources.
 //
-//   node scripts/data/audit.ts <git ref>      e.g. HEAD (= last committed data, before this refresh is committed)
+//   node scripts/data/audit.ts <site URL>     e.g. https://mishiko24.github.io/World-Tracker/ (= the live data,
+//                                            before this refresh is deployed; built data isn't committed)
 //
 // Never fails the build: a flagged value may be a real change (a census, a currency crash). A human or Claude
 // decides. Checks:
@@ -13,7 +14,6 @@
 //   - jumps: change between versions beyond JUMPS (relative or absolute per field)
 //   - Power Level: top-10 changes and countries moving more than RANK_MOVE places
 
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import type { CountrySummary, DataMeta, SummaryNumberKey } from "../../src/data/countryData.ts";
 
@@ -71,22 +71,28 @@ function current(): Snapshot {
   return snapshot(readFileSync("public/data/meta.json", "utf8"), readFileSync("public/data/summary.json", "utf8"));
 }
 
-function atRef(ref: string): Snapshot {
-  const show = (path: string) => execFileSync("git", ["show", `${ref}:${path}`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  return snapshot(show("public/data/meta.json"), show("public/data/summary.json"));
+async function live(site: string): Promise<Snapshot> {
+  const get = async (path: string) => {
+    const response = await fetch(new URL(path, site));
+    if (!response.ok) {
+      throw new Error(`${path}: HTTP ${response.status}`);
+    }
+    return response.text();
+  };
+  return snapshot(await get("data/meta.json"), await get("data/summary.json"));
 }
 
 function number(v: number): string {
   return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v * 100) / 100);
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const ref = process.argv[2];
   if (ref === undefined) {
-    throw new Error("Usage: node scripts/data/audit.ts <git ref to compare against>");
+    throw new Error("Usage: node scripts/data/audit.ts <site URL to compare against>");
   }
   const now = current();
-  const before = atRef(ref);
+  const before = await live(ref);
   const lines: string[] = [`## Data audit: ${now.meta.builtAt} vs ${before.meta.builtAt} (${ref})`, ""];
   let flags = 0;
   function section(title: string, items: string[]) {
@@ -171,4 +177,4 @@ function main(): void {
   console.log(lines.join("\n"));
 }
 
-main();
+await main();

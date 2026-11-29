@@ -34,9 +34,10 @@ export const METRIC_HINTS: Record<string, string> = {
     "Everything the government spends in a year (central, state and local government and social security funds), in US dollars and as a share of GDP.",
   "Spending, % of GDP": "All government spending as a share of GDP.",
   // Military
-  "Military spending": "Defence spending in a year, in US dollars: the Factbook's share of GDP times GDP.",
-  "Per person": "Military spending divided by the population, in US dollars.",
-  "Share of GDP": "Military spending as a share of GDP (CIA World Factbook estimate).",
+  "Military spending": "Military spending in a year, in current US dollars (SIPRI). Includes armed forces, defence ministries, paramilitary forces on military duty and military space activities.",
+  "Per person": "Military spending divided by the population, in current US dollars (SIPRI).",
+  "Share of GDP": "Military spending as a share of GDP (SIPRI).",
+  "Share of gov. spending": "Military spending as a share of all government spending (SIPRI).",
   "Active personnel":
     "Active-duty military personnel (CIA World Factbook estimate). Some countries are given as a range; comparisons use its middle.",
   "Per 1,000 people": "Active military personnel for every 1,000 people living in the country.",
@@ -57,6 +58,7 @@ const ALIASES: Record<string, string> = {
   "Central gov. debt (% GDP)": "Debt, % of GDP",
   "Spending per person": "Per person",
   "Military spending (% GDP)": "Share of GDP",
+  "Military (% of gov. spending)": "Share of gov. spending",
   "Personnel per 1,000": "Per 1,000 people",
   "Electricity generated": "Total generation",
   "Gov. spending": "Spending, % of GDP",

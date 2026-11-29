@@ -155,7 +155,9 @@ scripts/data/             Data pipeline (TypeScript run directly by Node 22, no 
   lib/io.ts, lib/csv.ts   fetch helpers (errors use labels, never URLs: API keys), cache read/write, CSV parsing
   fetch/<source>.ts       One per source -> data-cache/<source>.json, already keyed by our country id
   nearby.ts               Each country's land neighbours + 5 nearest countries -> public/data/nearby.json
-  audit.ts                Compares fresh data with a git ref: stale data, coverage drops, lost values,
+  fetch/sipri.ts          SIPRI military spending -> data-private/sipri.json (gitignored: shown by permission, never
+                          committed or logged; downloaded in every deploy). Rules for showing it: src/data/sipri.ts
+  audit.ts                Compares fresh data with the live site: stale data, coverage drops, lost values,
                           implausible values, big jumps, Power Level rank moves. Runs in data.yml (report in the
                           run's summary); a monthly Claude scheduled task (3rd of the month) checks the flags against
                           the sources and reports to Mishiko. Never fails the build
@@ -164,7 +166,9 @@ scripts/data/             Data pipeline (TypeScript run directly by Node 22, no 
                           Power Level version) + coverage report. No network.
 
 data-cache/               Committed. Normalized per-source data; git diffs show what each refresh changed.
-public/data/countries/    Committed. What the site loads when a country is selected.
+data-private/             Not committed: SIPRI's data (see fetch/sipri.ts).
+public/data/countries/    Not committed: built in every deploy (deploy.yml runs `sipri build`). What the site loads
+                          when a country is selected. Run `node scripts/data/run.ts build` locally (needs data-private/).
 
 tests/controls.mjs        Playwright test driving real mouse input, checking canvas pixels; satellite tiles are mocked
 ```
@@ -172,7 +176,8 @@ tests/controls.mjs        Playwright test driving real mouse input, checking can
 ## Data pipeline
 
 Runs in GitHub Actions (`.github/workflows/data.yml`): monthly cron + manual "Run workflow" with optional
-`steps` input (e.g. `imf build`). It commits data-cache/ and public/data/, then calls deploy.yml.
+`steps` input (e.g. `imf build`). It commits data-cache/, then calls deploy.yml, which downloads SIPRI and builds
+public/data/ itself.
 The dev sandbox can only reach GitHub, so fetchers are developed by running them in Actions and reading
 the logs (`gh api repos/mishiko24/World-Tracker/actions/jobs/<id>/logs`), then pulling the committed caches.
 `energy` (OWID on GitHub) and `build` can run locally.
@@ -184,7 +189,8 @@ the logs (`gh api repos/mishiko24/World-Tracker/actions/jobs/<id>/logs`), then p
 | Population | total, density, fertility, life expectancy, age structure | World Bank (worldbank) | `mrnev=1` = latest non-empty per country. UN WPP fallback (Taiwan etc.) |
 | | median age | UN WPP via OWID grapher (unwpp) | Estimates only, no projections |
 | Economy | GDP (+rank), per capita, PPP, growth, inflation, central gov. debt | World Bank (worldbank) | Was IMF until Nov 2026: IMF terms forbid systematic download / commercial reuse without permission. WB = CC BY 4.0. No Taiwan. Debt is central gov (fewer countries, lags); debt $ = % × GDP of the debt's year (gdpByYear) |
-| Military | spending % of GDP (+ history 2017–2025), $ (= % × World Bank GDP of the newest year with both), $ per person; active personnel (+ per 1,000 people) | Factbook final edition (factbook) | Public domain. Spending older than newest Factbook year − 3 is dropped (Ukraine: last 2021). Personnel parsed from prose by parsePersonnel(): first number or range ("10-15,000" = 10,000–15,000), compared by the range's middle; the sentence is shown under the value. "prior to ..." (Sudan, Gaza) = no number. No equipment counts (prose only). SIPRI needs a paid commercial licence |
+| Military | spending in current US$, % of GDP (+ history from 2000), $ per person, % of government spending | SIPRI Military Expenditure Database (sipri) | **By permission, not open data** (agreed by email, Nov 2026): only while the site earns nothing; tables, charts and maps only, never in share images, exports or the repo; SIPRI credit + terms link wherever shown. All of this is enforced from src/data/sipri.ts. Values older than newest SIPRI year − 3 dropped |
+| | active personnel (+ per 1,000 people) | Factbook final edition (factbook) | Parsed from prose by parsePersonnel(): first number or range ("10-15,000" = 10,000–15,000), compared by the range's middle; the sentence is shown under the value. "prior to ..." (Sudan, Gaza) = no number |
 | Economy: budget | government spending by function (10 COFOG divisions, % of GDP → share of budget and $ with World Bank GDP of the same year) | Eurostat gov_10a_exp (eurostat) for EU+EFTA; OECD Government at a Glance via OWID grapher CSV `government-spending-by-function-as-share-of-gdp-across-countries` (oecd) for other OECD members | fetch/budget.ts. 39 countries (no Canada, Mexico, NZ, Türkiye in OWID). Newest year with all 10 functions. OECD's own SDMX API returns HTTP 500 on every filtered query (Nov 2026), hence OWID. General government (all levels). Budget shares get no "world rank" (rankings.ts) |
 | Trade | goods exports/imports/balance, by category, top 8 export / 5 import products (world rank + share), top 6 partners each way | CEPII BACI HS22 (baci), newest year | fetch/trade.ts downloads the yearly zip (~300 MB, `BACI_HS22_V<YYYY>01.zip`, found by trying this year's then last year's name: the folder has no listing) and streams the newest year's CSV through `unzip -p` (11M rows). Etalab Open Licence 2.0. Taiwan = BACI "S19" (Other Asia, nes). Goods only, no services. Runs in Actions only (the sandbox can't reach cepii.fr) |
 | Resources | oil/gas/coal production, coal reserves | EIA API (eia), key in secret EIA_API_KEY | EIA dropped oil/gas reserves from its API |
@@ -240,8 +246,9 @@ SECURITY: never write URLs containing the EIA key to files or logs. A leak happe
   Satellite = NASA GIBS Blue Marble shaded relief (public domain, no key, max tile level 8 so soft when zoomed far).
   Swap or add sources in mapTypes.ts.
 - **Data:** static per-country JSON built monthly by scripts/data from free sources (see Data pipeline). No backend.
-  **Licensing rule (the site will be monetized):** only sources that allow commercial reuse. IMF and SIPRI do not
-  (written permission / paid license needed), so neither is used. Military data is parked until a license is funded.
+  **Licensing rule (the site will be monetized):** only sources that allow commercial reuse. IMF does not, so it is
+  not used. SIPRI is the one exception, shown by permission while the site is free: **before any ads or revenue,
+  get a paid SIPRI licence or remove it** (src/data/sipri.ts).
   Every value carries its year and source; missing = null = "No data" (never 0).
 - **Hosting:** GitHub repo + GitHub Pages (workflow in .github/workflows/deploy.yml). `base: "./"` in vite config.
 

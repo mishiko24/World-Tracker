@@ -15,7 +15,6 @@ const PARALLEL_DOWNLOADS = 16;
 
 export interface FactbookEntry {
   governmentType: string | null;
-  militarySpending: [year: number, percentOfGdp: number][]; // oldest first; empty = none
   personnel: Personnel | null;
 }
 
@@ -35,7 +34,6 @@ interface FactbookProfile {
   };
   Communications?: { "Internet country code"?: { text?: string } };
   "Military and Security"?: {
-    "Military expenditures"?: Record<string, { text?: string } | string>; // "Military Expenditures 2024": "1.5% of GDP (2024 est.)"
     "Military and security service personnel strengths"?: { text?: string };
   };
 }
@@ -74,23 +72,8 @@ async function loadProfile(code: string, path: string): Promise<LoadedProfile> {
     slug: slugify(stripHtml(displayName)),
     tld,
     governmentType: type ? stripHtml(type) : null,
-    militarySpending: spendingHistory(military?.["Military expenditures"] ?? {}),
     personnel: parsePersonnel(military?.["Military and security service personnel strengths"]?.text),
   };
-}
-
-// "Military Expenditures 2024": {text: "1.5% of GDP (2024 est.)"} -> [2024, 1.5]. Other formats are not used
-// (a handful of profiles say "not available" or give prose).
-function spendingHistory(entries: Record<string, { text?: string } | string>): [number, number][] {
-  const history: [number, number][] = [];
-  for (const [key, entry] of Object.entries(entries)) {
-    const year = /^Military Expenditures (\d{4})$/.exec(key)?.[1];
-    const percent = typeof entry === "object" ? /^([\d.]+)% of GDP/.exec(entry.text ?? "")?.[1] : undefined;
-    if (year !== undefined && percent !== undefined) {
-      history.push([Number(year), Number(percent)]);
-    }
-  }
-  return history.sort((a, b) => a[0] - b[0]);
 }
 
 // First number or range in the sentence. "10-15,000" means 10,000-15,000; "1.1-1.2 million" both in millions.
@@ -162,7 +145,6 @@ export async function fetchFactbook(): Promise<void> {
     }
     byCountry[c.id] = {
       governmentType: profile.governmentType,
-      militarySpending: profile.militarySpending,
       personnel: profile.personnel,
     };
   }

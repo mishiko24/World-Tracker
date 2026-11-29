@@ -196,12 +196,13 @@ export function columnGroups(resources: ResourceInfo[]): ColumnGroup[] {
     },
     {
       id: "military",
-      sources: "CIA World Factbook (final edition), World Bank",
+      sources: "SIPRI (spending), CIA World Factbook (personnel)",
       label: "Military",
       columns: [
         field("militarySpendingUsd", "Military spending", dollars),
         field("militaryPerPerson", "Spending per person", (v) => `$${fullNumber(v)}`, undefined, "Military spending per person"),
         field("militarySpending", "Military spending (% GDP)", (v) => percent(v)),
+        field("militaryGovShare", "Military (% of gov. spending)", (v) => percent(v), undefined, "Military spending (% of government spending)"),
         field("militaryPersonnel", "Active personnel", fullNumber, undefined, "Active military personnel"),
         field("militaryPerThousand", "Personnel per 1,000", (v) => v.toFixed(1), undefined, "Military personnel per 1,000 people"),
       ],

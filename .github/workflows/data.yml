@@ -39,14 +39,14 @@ jobs:
       # the report is on the run's summary page and is read by the monthly audit scheduled task.
       - name: Audit data
         if: always()
-        run: node scripts/data/audit.ts HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node scripts/data/audit.ts https://mishiko24.github.io/World-Tracker/ | tee -a "$GITHUB_STEP_SUMMARY"
       # Commit whatever succeeded, even if a step failed, so the results can be inspected.
       - name: Commit data
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add --all -- data-cache public/data
+          git add --all -- data-cache # the built site data (public/data) is made in each deploy, not committed
           if git diff --cached --quiet; then
             echo "No data changes"
           else

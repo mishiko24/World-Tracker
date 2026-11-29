@@ -32,6 +32,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The site's data files: committed source data (data-cache) + SIPRI, which may be shown but not
+      # redistributed, so it's downloaded here and never committed (scripts/data/fetch/sipri.ts).
+      - run: node scripts/data/run.ts sipri build
       - run: npm run build
       - run: npm run build:site # static country/ranking/comparison pages + link-preview images (scripts/site)
       - run: npm run test:site # broken links, preview images, sitemap, 404 forwarding: fail here, not live

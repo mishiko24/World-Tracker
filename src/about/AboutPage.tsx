@@ -7,6 +7,7 @@
 
 import { useDataMeta } from "../data/useDataMeta";
 import { COPYRIGHT, REPORT_ISSUE_URL } from "../links";
+import { SIPRI_TERMS_URL } from "../data/sipri";
 import { PILLAR_LABELS, PILLAR_ORDER, PILLAR_WEIGHTS, SOURCES, type PillarId, type SourceId } from "../data/countryData";
 
 // What goes into each pillar, in plain words.
@@ -18,6 +19,7 @@ const PILLAR_CONTENTS: Record<PillarId, string> = {
   population: "Population size (60%), working-age share (20%), life expectancy (20%)",
   energy: "Total electricity generation (70%) and generation per person (30%)",
   food: "The country's share of world production of staple foods (cereals, oils, meat, milk, sugar…), weighted by importance",
+  military: "Military spending in US dollars (SIPRI), and active military personnel (CIA World Factbook)",
   stability: "The World Bank's political stability score (0–100): perceived likelihood of unrest, political violence or terrorism",
 };
 
@@ -32,7 +34,8 @@ const DATASETS: { section: string; data: string; source: SourceId }[] = [
   { section: "Economy", data: "Government budget by function, EU and EFTA countries (% of GDP; dollars with World Bank GDP)", source: "eurostat" },
   { section: "Economy", data: "Government budget by function, other OECD members", source: "oecd" },
   { section: "Trade", data: "Goods exports and imports by category, product and partner country (HS 2022)", source: "baci" },
-  { section: "Military", data: "Military spending (% of GDP, in dollars with World Bank GDP), active personnel", source: "factbook" },
+  { section: "Military", data: "Military spending: US dollars, per person, % of GDP, % of government spending", source: "sipri" },
+  { section: "Military", data: "Active military personnel", source: "factbook" },
   { section: "Resources", data: "Oil, gas and coal production; coal reserves; oil and gas reserves", source: "eia" },
   { section: "Resources", data: "Mineral production and reserves", source: "usgs" },
   { section: "Agriculture", data: "Crop and livestock production, world ranks and shares", source: "faostat" },
@@ -117,11 +120,11 @@ export function AboutPage() {
         </li>
         <li>Per-person values (GDP per person, electricity per person) use a logarithmic scale between the lowest and highest country.</li>
         <li>World shares (resources, food) use a square-root scale.</li>
-        <li>If a country is missing data for a pillar, that pillar’s weight is spread over the others. A country needs economy and population data and at least five of the six pillars to be scored, so a single number can't make up most of a score. Places with less data show “Not enough data” instead of a forced score.</li>
+        <li>If a country is missing data for a pillar, that pillar’s weight is spread over the others. A country needs economy and population data and at least six of the seven pillars to be scored, so a single number can't make up most of a score. Places with less data show “Not enough data” instead of a forced score.</li>
       </ul>
       <h3>Limits</h3>
       <ul>
-        <li>Military strength is not included: the best military datasets are not licensed for a site like this.</li>
+        <li>The Military pillar counts money and troops only, not equipment, training, nuclear weapons or alliances.</li>
         <li>Size matters a lot. This is why China, the world leader in food, resources and electricity output, ranks first.</li>
         <li>
           The stability score is based on expert and survey perceptions, not on hard counts. It measures the risk of unrest,
@@ -149,6 +152,11 @@ export function AboutPage() {
                   {SOURCES[d.source].name}
                 </a>
                 <span className="license">{SOURCES[d.source].license}</span>
+                {d.source === "sipri" && (
+                  <a className="license terms" href={SIPRI_TERMS_URL} target="_blank" rel="noreferrer">
+                    SIPRI terms and conditions
+                  </a>
+                )}
               </td>
             </tr>
           ))}
