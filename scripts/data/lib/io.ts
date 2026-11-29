@@ -8,6 +8,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const USER_AGENT = "WorldTracker/1.0 (https://github.com/mishiko24/World-Tracker)";
 const CACHE_DIR = "data-cache";
+// Data we may show but not redistribute (SIPRI): fetched where it's used (data and deploy workflows) and never
+// committed. The repo is public. See .gitignore.
+export const PRIVATE_CACHE_DIR = "data-private";
 
 // `label` is what appears in errors instead of the URL, so API keys in query strings never get logged.
 export async function fetchText(url: string, label: string, headers: Record<string, string> = {}): Promise<string> {
@@ -35,15 +38,15 @@ export interface Cache<T> {
   byCountry: Record<string, T>;
 }
 
-export function writeCache<T>(source: string, byCountry: Record<string, T>): void {
-  mkdirSync(CACHE_DIR, { recursive: true });
+export function writeCache<T>(source: string, byCountry: Record<string, T>, dir = CACHE_DIR): void {
+  mkdirSync(dir, { recursive: true });
   const cache: Cache<T> = { fetchedAt: new Date().toISOString(), byCountry };
-  writeFileSync(`${CACHE_DIR}/${source}.json`, JSON.stringify(cache, null, 1));
-  console.log(`  wrote ${CACHE_DIR}/${source}.json (${Object.keys(byCountry).length} countries)`);
+  writeFileSync(`${dir}/${source}.json`, JSON.stringify(cache, null, 1));
+  console.log(`  wrote ${dir}/${source}.json (${Object.keys(byCountry).length} countries)`);
 }
 
-export function readCache<T>(source: string): Cache<T> {
-  return JSON.parse(readFileSync(`${CACHE_DIR}/${source}.json`, "utf8")) as Cache<T>;
+export function readCache<T>(source: string, dir = CACHE_DIR): Cache<T> {
+  return JSON.parse(readFileSync(`${dir}/${source}.json`, "utf8")) as Cache<T>;
 }
 
 export function lastFullYear(): number {
