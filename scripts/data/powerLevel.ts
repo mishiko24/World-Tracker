@@ -18,10 +18,11 @@
 // with no debt data. Economic indicators now all sit in the economy pillar.
 //
 // Scaling: every indicator becomes 0..1 across all countries.
-//   totals (GDP, population, TWh)   (value / max) ^ 0.3   keeps gaps between big countries visible
-//                                   (a log scale made Japan's 13x bigger GDP than Chile's look like 84 vs 68)
+//   totals (GDP, population, TWh)   value / max: in proportion to the leader, so the panel's bars and the score agree
+//                                   (v5 used (value / max) ^ 0.3, which made China's 4x US population score 86 vs 63;
+//                                   a log scale was worse: Japan's 13x bigger GDP than Chile's looked like 84 vs 68)
 //   per person (GDP/capita, kWh)    log scale between the lowest and highest country
-//   world shares (resources, food)  sqrt(value / max)
+//   world shares (resources, food)  value / max
 // A missing indicator's weight goes to the others in its
 // pillar; a missing pillar's weight goes to the other pillars. No resources = 0 (USGS/EIA list every notable
 // producer), but no energy or food data = unknown. Without economy and population data there is no score.
@@ -29,9 +30,9 @@
 // Change anything here = new version number, and update the method text in src/about/AboutPage.tsx.
 // Pillar weights live in src/data/countryData.ts (PILLAR_WEIGHTS), shared with that page.
 
-import { PILLAR_WEIGHTS, type CountryData, type PillarId, type PowerLevel } from "../../src/data/countryData.ts";
+import { PILLAR_WEIGHTS, type CountryData, type PillarFact, type PillarId, type PowerLevel } from "../../src/data/countryData.ts";
 
-export const POWER_LEVEL_VERSION = 5;
+export const POWER_LEVEL_VERSION = 6;
 
 // v2 -> v3 (Nov 2026): places with data for fewer than MIN_PILLARS pillars aren't scored. With few pillars one
 // number swung the score (Monaco 15 -> 25 from a single year of 8.5% growth).
@@ -103,15 +104,13 @@ const FOOD_WEIGHTS: Record<string, number> = {
 
 type Indicator = { value: number | null; weight: number };
 
-const SIZE_EXPONENT = 0.3;
-
-// Totals: (v / max) ^ 0.3.
+// Totals: v / max, in proportion to the world's leader, so China's 4x US population scores 4x.
 function sizeScaler(
   values: (number | null)[],
 ): (v: number | null) => number | null {
   const max = Math.max(...values.filter((v): v is number => v !== null));
   return (v) =>
-    v === null || v <= 0 ? null : Math.pow(v / max, SIZE_EXPONENT);
+    v === null || v <= 0 ? null : v / max;
 }
 
 // Maps raw values to 0..1 between the lowest and highest country: logarithmic or linear.
@@ -168,12 +167,12 @@ function foodRaw(d: CountryData): number | null {
   return sum;
 }
 
-// World shares: sqrt(v / max).
+// World shares: v / max.
 function shareScaler(
   values: (number | null)[],
 ): (v: number | null) => number | null {
   const max = Math.max(...values.filter((v): v is number => v !== null));
-  return (v) => (v === null ? null : Math.sqrt(v / max));
+  return (v) => (v === null ? null : v / max);
 }
 
 export function computePowerLevels(
@@ -220,9 +219,43 @@ export function computePowerLevels(
     food: shareScaler(all.map(foodRaw)),
   };
 
+  // What the panel shows per pillar: the real figure, its share of the world's leader (the bar) and its world rank.
+  const facts = new Map<PillarId, (d: CountryData) => number | null>([
+    ["economy", (d) => d.economy.gdp?.value ?? null],
+    ["military", (d) => d.military.spendingUsd?.value ?? null],
+    ["resources", (d) => resourceRaw(d)],
+    ["population", pop],
+    ["energy", twh],
+    ["food", foodRaw],
+    ["stability", (d) => d.government.politicalStability?.value ?? null],
+  ]);
+  const factValues = new Map<PillarId, number[]>(
+    [...facts].map(([pillar, get]) => [
+      pillar,
+      all.map(get).filter((v): v is number => v !== null && v > 0),
+    ]),
+  );
+  const factsOf = (d: CountryData): Record<PillarId, PillarFact | null> => {
+    const out = {} as Record<PillarId, PillarFact | null>;
+    for (const [pillar, get] of facts) {
+      const value = get(d);
+      const values = factValues.get(pillar)!;
+      const leader = pillar === "stability" ? 100 : Math.max(...values);
+      out[pillar] =
+        value === null || value <= 0
+          ? null
+          : {
+              value,
+              share: value / leader,
+              rank: 1 + values.filter((other) => other > value).length,
+            };
+    }
+    return out;
+  };
+
   const scores = new Map<
     string,
-    { score: number; pillars: Record<PillarId, number | null> }
+    { score: number; pillars: Record<PillarId, number | null>; facts: Record<PillarId, PillarFact | null> }
   >();
   for (const d of all) {
     const e = d.economy;
@@ -297,18 +330,20 @@ export function computePowerLevels(
     scores.set(d.id, {
       score: Math.round(total * 1000) / 10,
       pillars: rounded,
+      facts: factsOf(d),
     });
   }
 
   const ranked = [...scores.values()].map((v) => v.score);
   const result = new Map<string, PowerLevel>();
-  for (const [id, { score, pillars }] of scores) {
+  for (const [id, { score, pillars, facts }] of scores) {
     result.set(id, {
       version: POWER_LEVEL_VERSION,
       score,
       rank: 1 + ranked.filter((other) => other > score).length,
       of: ranked.length,
       pillars,
+      facts,
     });
   }
   return result;

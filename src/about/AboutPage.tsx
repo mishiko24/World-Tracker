@@ -114,12 +114,9 @@ export function AboutPage() {
       </table>
       <h3>Scaling</h3>
       <ul>
-        <li>
-          Totals (GDP, population, electricity) are compressed so that giants don’t flatten everyone else: a country with 1% of
-          the largest value still scores about 25, not 1.
-        </li>
+        <li>Totals (GDP, population, electricity, military spending) are scored in proportion to the world’s largest value: a country with half the leader’s value scores half.</li>
         <li>Per-person values (GDP per person, electricity per person) use a logarithmic scale between the lowest and highest country.</li>
-        <li>World shares (resources, food) use a square-root scale.</li>
+        <li>World shares (resources, food) are also in proportion to the leader.</li>
         <li>If a country is missing data for a pillar, that pillar’s weight is spread over the others. A country needs economy and population data and at least six of the seven pillars to be scored, so a single number can't make up most of a score. Places with less data show “Not enough data” instead of a forced score.</li>
       </ul>
       <h3>Limits</h3>

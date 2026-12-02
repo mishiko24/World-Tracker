@@ -346,12 +346,21 @@ export const PILLAR_LABELS: Record<PillarId, string> = {
   stability: "Stability",
 };
 
+// One pillar's real figure for the info panel: the value (US$, people, TWh, a share of the world's weighted
+// production, or the stability score), its fraction of the world leader's value (the bar) and its world rank.
+export interface PillarFact {
+  value: number;
+  share: number; // 0..1 of the leader (stability: of 100)
+  rank: number;
+}
+
 export interface PowerLevel {
   version: number;
   score: number;
   rank: number; // 1 = most powerful
   of: number; // countries with a score
-  pillars: Record<PillarId, number | null>; // null = no data for that pillar
+  pillars: Record<PillarId, number | null>; // 0-100 scores (share cards, rankings); null = no data for that pillar
+  facts: Record<PillarId, PillarFact | null>; // the real figures the info panel shows
 }
 
 export interface CountryData {
