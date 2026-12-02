@@ -6,6 +6,8 @@
 // drawExportMixCard: the same frame for a category map (each country's biggest export category), with a legend.
 // drawWorld is also the home card's map (shareCard.ts). pixelRatio 2 draws a 2400x1260 image (Reddit posts).
 
+import { isSipriColumn } from "../data/sipri";
+import { drawSipriCredit } from "./sipriCredit";
 import { geoMercator, geoPath } from "d3-geo";
 import { valueWithUnit } from "../data/rankings";
 import type { ColorScale } from "../map/colorBy";
@@ -102,6 +104,9 @@ export function drawMapCard(canvas: HTMLCanvasElement, countries: Country[], sca
   });
 
   text(ctx, `${scale.ranked.length} countries · ${scale.group.sources}`, LEFT, 566, 15, 500, DIM);
+  if (isSipriColumn(scale.column.id)) {
+    drawSipriCredit(ctx, LEFT, 584, "left");
+  }
   text(ctx, "WORLD TRACKER", LEFT, 600, 14, 800, TEXT, "left", 0.14);
   text(ctx, siteLabel, LEFT + measure(ctx, "WORLD TRACKER", 14, 800, 0.14) + 14, 600, 14, 500, "rgba(255, 255, 255, 0.55)");
 }

@@ -3,7 +3,6 @@
 
 import type { CountrySummary } from "./countryData";
 import type { NumberColumn } from "../ui/list/columns";
-import { isSipriColumn } from "./sipri";
 
 // A ranking of fewer countries than this is too thin to count (also the minimum for a ranking page).
 export const MIN_RANKED = 15;
@@ -28,8 +27,7 @@ export function worldRanks(id: string, rows: CountrySummary[], columns: NumberCo
   for (const column of columns) {
     // Budget shares are priorities, not achievements, and cover ~40 countries: no "world" rank.
     // Shares of exports describe an economy's mix, not an achievement; neither is a trade deficit.
-    // SIPRI figures stay off share images (src/data/sipri.ts); this list makes the World rankings card.
-    if (isSipriColumn(column.id) || NOT_A_BOAST.has(column.id) || column.id === "govSpending" || column.id.startsWith("budget.") || column.id.startsWith("exportGroup.") || column.id === "imports") {
+    if (NOT_A_BOAST.has(column.id) || column.id === "govSpending" || column.id.startsWith("budget.") || column.id.startsWith("exportGroup.") || column.id === "imports") {
       continue;
     }
     const value = column.value(row);

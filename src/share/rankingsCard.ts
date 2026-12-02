@@ -3,6 +3,8 @@
 //   header  flag backdrop, name; "World #1 in 3 rankings" (or "Best world rankings") and how many top 10s
 //   below   six glass tiles: rank badge (gold / silver / bronze for 1-3) | what | value, "of 196 countries"
 
+import { isSipriColumn } from "../data/sipri";
+import { drawSipriCredit } from "./sipriCredit";
 import { valueWithUnit, type WorldRank } from "../data/rankings";
 import { DIM, PADDING, TEXT } from "./comparisonCard";
 import { fitFont, measure, text } from "./draw";
@@ -57,6 +59,9 @@ export function drawRankings(ctx: CanvasRenderingContext2D, side: CardSide, flag
     text(ctx, `of ${r.of} countries`, labelX, y + 58, 15, 500, DIM);
     text(ctx, value, x + w - 22, y + h / 2 + 9, 24, 800, TEXT, "right");
   });
+  if (ranks.slice(0, SHOWN).some((r) => isSipriColumn(r.column.id))) {
+    drawSipriCredit(ctx, WIDTH / 2, 584);
+  }
 }
 
 // "#1" in a pill: gold, silver, bronze for the podium, glass after.

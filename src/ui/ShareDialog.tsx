@@ -43,6 +43,7 @@ const KIND_FILE_SUFFIX: Record<CardKind, string | undefined> = {
   government: "government",
   population: "population",
   economy: "economy",
+  military: "military",
   trade: "trade",
   resources: "resources",
   agriculture: "agriculture",

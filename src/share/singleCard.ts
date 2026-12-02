@@ -5,8 +5,8 @@
 //
 // The country is A (selected), so its color is A's pink-red.
 
-import { PILLAR_LABELS } from "../data/countryData";
-import { SHAREABLE_PILLARS } from "../data/sipri";
+import { drawSipriCredit } from "./sipriCredit";
+import { PILLAR_LABELS, PILLAR_ORDER } from "../data/countryData";
 import { dollars, shortNumber } from "../ui/info/formatData";
 import { A, background, DEEP_A, DIM, fadeHeaderDown, flagBackdrop, HEADER, PADDING, TEXT } from "./comparisonCard";
 import { fitFont, layer, measure, text } from "./draw";
@@ -23,6 +23,7 @@ export function drawSingle(ctx: CanvasRenderingContext2D, side: CardSide, flag: 
   headline(ctx, side);
   pillars(ctx, side);
   facts(ctx, side);
+  drawSipriCredit(ctx, WIDTH / 2, 584); // the pillar bars include the military pillar
 }
 
 // Everything one-country cards share (this one, rankingsCard.ts, thenNowCard.ts): background, the flag backdrop,
@@ -91,7 +92,7 @@ function pillars(ctx: CanvasRenderingContext2D, side: CardSide): void {
   const labelRight = 196;
   const barX = 214;
   const barW = 430;
-  SHAREABLE_PILLARS.forEach((pillar, i) => {
+  PILLAR_ORDER.forEach((pillar, i) => {
     const cy = 330 + i * 37;
     const value = level.pillars[pillar];
     text(ctx, PILLAR_LABELS[pillar], labelRight, cy + 6, 16, 600, "rgba(255, 255, 255, 0.7)", "right", 0.02);

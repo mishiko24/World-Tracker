@@ -15,7 +15,7 @@
 //   - Power Level: top-10 changes and countries moving more than RANK_MOVE places
 
 import { readFileSync } from "node:fs";
-import type { CountrySummary, DataMeta, SummaryNumberKey } from "../../src/data/countryData.ts";
+import type { CountrySummary, DataMeta, SummaryFile, SummaryNumberKey } from "../../src/data/countryData.ts";
 
 const STALE_DAYS = 40;
 const COVERAGE_DROP = 0.05; // 5% fewer countries with a field
@@ -62,7 +62,9 @@ interface Snapshot {
 
 // A field added after the older version was built is missing there: count it as no data, not as present.
 function snapshot(metaJson: string, summaryJson: string): Snapshot {
-  const rows = JSON.parse(summaryJson) as CountrySummary[];
+  // Before Dec 2026 summary.json was a bare array; after, { licence, countries } (SummaryFile).
+  const parsed = JSON.parse(summaryJson) as SummaryFile | CountrySummary[];
+  const rows = Array.isArray(parsed) ? parsed : parsed.countries;
   const filled = rows.map((row) => ({ ...row, ...Object.fromEntries(FIELDS.map((f) => [f, row[f] ?? null])) }) as CountrySummary);
   return { meta: JSON.parse(metaJson) as DataMeta, summary: new Map(filled.map((row) => [row.id, row])) };
 }

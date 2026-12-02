@@ -5,23 +5,22 @@
 // "Better" follows the info panel (src/ui/info/BasicSections.tsx etc.): inflation and debt lower is better;
 // density, median age and age groups have no better.
 
-import { PILLAR_LABELS, STAPLES, type CountryData, type PowerSource } from "../data/countryData";
-import { SHAREABLE_PILLARS } from "../data/sipri";
+import { PILLAR_LABELS, PILLAR_ORDER, STAPLES, type CountryData, type PowerSource } from "../data/countryData";
 import type { Better, DiffMode } from "../ui/info/Compare";
 import { dollars, fullNumber, percent, shortNumber, tonnes } from "../ui/info/formatData";
 import { POWER_SOURCE_STYLE } from "../ui/info/PowerSection";
 import { TRADE_GROUPS, type TradeGroupId } from "../data/trade";
 
-// No Military card: its spending figures are SIPRI's, which may not appear on share images (src/data/sipri.ts).
-export type SectionId = "powerLevel" | "government" | "population" | "economy" | "trade" | "resources" | "agriculture" | "power";
+export type SectionId = "powerLevel" | "government" | "population" | "economy" | "military" | "trade" | "resources" | "agriculture" | "power";
 
-export const SECTION_IDS: SectionId[] = ["powerLevel", "government", "population", "economy", "trade", "resources", "agriculture", "power"];
+export const SECTION_IDS: SectionId[] = ["powerLevel", "government", "population", "economy", "military", "trade", "resources", "agriculture", "power"];
 
 export const SECTION_TITLES: Record<SectionId, string> = {
   powerLevel: "Power Level",
   government: "Government",
   population: "Population",
   economy: "Economy",
+  military: "Military",
   trade: "Trade",
   resources: "Resources",
   agriculture: "Agriculture",
@@ -114,7 +113,7 @@ export function comparisonSection(id: SectionId, a: CountryData, b: CountryData,
           format: (v) => v.toFixed(1),
           caption: (d) => (d.powerLevel === null ? "TOO LITTLE DATA" : `#${d.powerLevel.rank} · POWER LEVEL`),
         },
-        rows: SHAREABLE_PILLARS.map((p) =>
+        rows: PILLAR_ORDER.map((p) =>
           // Rounded as shown, so a "win" is never between two equal-looking numbers.
           num(PILLAR_LABELS[p], round(a.powerLevel?.pillars[p]), round(b.powerLevel?.pillars[p]), (v) => v.toFixed(0), { mode: "score", fixedScale: true }),
         ),
@@ -159,6 +158,18 @@ export function comparisonSection(id: SectionId, a: CountryData, b: CountryData,
           num("Inflation", a.economy.inflation?.value, b.economy.inflation?.value, (v) => percent(v), { mode: "points", better: "lower" }),
           num("Gov. debt", a.economy.debtUsd?.value, b.economy.debtUsd?.value, dollars, { better: "lower" }),
           num("Debt, % of GDP", a.economy.debt?.value, b.economy.debt?.value, (v) => percent(v, 0), { mode: "points", better: "lower" }),
+        ],
+      };
+    case "military":
+      return {
+        ...base,
+        headline: { a: a.military.spendingUsd?.value ?? null, b: b.military.spendingUsd?.value ?? null, format: dollars, caption: caption("military spending") },
+        rows: [
+          num("Per person", a.military.spendingPerPerson?.value, b.military.spendingPerPerson?.value, (v) => `$${fullNumber(v)}`),
+          num("% of GDP", a.military.spending?.value, b.military.spending?.value, (v) => percent(v), { mode: "points", better: "none" }),
+          num("% of gov. spending", a.military.spendingGovShare?.value, b.military.spendingGovShare?.value, (v) => percent(v), { mode: "points", better: "none" }),
+          num("Active troops", a.military.personnel?.value, b.military.personnel?.value, shortNumber),
+          num("Per 1,000 people", a.military.personnelPer1000?.value, b.military.personnelPer1000?.value, (v) => v.toFixed(1), { better: "none" }),
         ],
       };
     case "trade":

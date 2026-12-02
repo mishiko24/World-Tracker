@@ -4,7 +4,7 @@
 // window.renderHomeCard(siteLabel) -> JPEG data URL, and sets window.shareCardReady when loaded.
 // JPEG, not PNG: the gradients and flag blur make PNGs ~300 KB; link previews don't need lossless.
 
-import type { CountryData, CountrySummary, DataMeta } from "../data/countryData";
+import type { CountryData, DataMeta, SummaryFile } from "../data/countryData";
 import { colorScale, findColumn, type ColorScale } from "../map/colorBy";
 import { loadCountries } from "../map/geo";
 import { columnGroups } from "../ui/list/columns";
@@ -47,7 +47,7 @@ window.renderShareCard = async (a, b, siteLabel) => {
   return canvas.toDataURL("image/jpeg", JPEG_QUALITY);
 };
 // The world colored by one list column, exactly as the map's "Color countries by" (map/colorBy.ts).
-const summaries = await fetchJson<CountrySummary[]>("data/summary.json");
+const summaries = (await fetchJson<SummaryFile>("data/summary.json")).countries;
 const groups = columnGroups((await fetchJson<DataMeta>("data/meta.json")).resources);
 function scaleOf(columnId: string): ColorScale {
   const found = findColumn(groups, columnId)!;

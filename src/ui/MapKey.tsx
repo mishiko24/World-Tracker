@@ -62,11 +62,9 @@ export function MapKey({ scale, mapType, countries, onSelect, onClose }: MapKeyP
           {topOpen ? "Hide top 10" : "Top 10"}
         </button>
         <span className="map-key-source">{scale.ranked.length} countries · {scale.group.sources}</span>
-        {!isSipriColumn(scale.column.id) && (
-          <button className="secondary-button small" onClick={() => setSharing(true)}>
-            Share map
-          </button>
-        )}
+        <button className="secondary-button small" onClick={() => setSharing(true)}>
+          Share map
+        </button>
       </div>
       {isSipriColumn(scale.column.id) && <SipriCredit />}
       {sharing && <MapShareDialog scale={scale} countries={countries} onClose={() => setSharing(false)} />}

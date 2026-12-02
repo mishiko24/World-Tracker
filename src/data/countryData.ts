@@ -299,6 +299,7 @@ export const PILLAR_WEIGHTS: Record<PillarId, number> = {
 // Written by the pipeline next to summary.json: when the data was built.
 export interface DataMeta {
   builtAt: string; // YYYY-MM-DD
+  licence: string; // SIPRI_DATA_LICENCE (src/data/sipri.ts)
   powerLevelVersion: number;
   countries: number; // countries on the map
   scored: number; // countries with a Power Level
@@ -367,6 +368,7 @@ export interface CountryData {
   id: string;
   name: string;
   builtAt: string; // ISO date the file was generated
+  licence: string; // SIPRI_DATA_LICENCE (src/data/sipri.ts)
   powerLevel: PowerLevel | null; // null = insufficient data
   government: Government;
   population: Population;
@@ -394,7 +396,13 @@ export type TrendKey =
 export type TrendPoint = [year: number, value: number];
 export type Trends = Partial<Record<TrendKey, TrendPoint[]>>;
 
-// One row of the list view: public/data/summary.json is an array of these, one per map country.
+// public/data/summary.json: the licence note, then one CountrySummary per map country.
+export interface SummaryFile {
+  licence: string; // SIPRI_DATA_LICENCE (src/data/sipri.ts)
+  countries: CountrySummary[];
+}
+
+// One row of the list view (summary.json), one per map country.
 // Plain numbers (no year/source) to keep the file small; the info panel has the details.
 // To add a list column: add a field here, fill it in scripts/data/build.ts (summaryOf), add it to src/ui/list/columns.ts.
 export interface CountrySummary {

@@ -2,7 +2,7 @@
 // that needs every country's headline numbers at once (e.g. coloring the map by Power Level).
 
 import { useEffect, useState } from "react";
-import type { CountrySummary } from "./countryData";
+import type { CountrySummary, SummaryFile } from "./countryData";
 
 export function useSummaries(): CountrySummary[] | null {
   const [rows, setRows] = useState<CountrySummary[] | null>(null);
@@ -12,9 +12,9 @@ export function useSummaries(): CountrySummary[] | null {
         if (!response.ok) {
           throw new Error(`summary.json: HTTP ${response.status}`);
         }
-        return response.json() as Promise<CountrySummary[]>;
+        return response.json() as Promise<SummaryFile>;
       })
-      .then(setRows);
+      .then((file) => setRows(file.countries));
   }, []);
   return rows;
 }

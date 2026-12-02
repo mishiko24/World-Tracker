@@ -493,12 +493,12 @@ check("share map links to its map page", (await page.textContent(".share-link"))
 await page.keyboard.press("Escape");
 await page.click('.map-key button[title="Back to map colors"]');
 check("closing the key restores map colors", (await page.$(".map-key")) === null && near(await pixel(...chinaPoint), beforeHeat));
-// SIPRI figures can be mapped but not shared: credit and terms instead of the Share button.
+// SIPRI figures can be mapped and shared (SIPRI agreed, Nov 30): the Share button and the credit and terms both show.
 await page.goto(`${URL}?map=militarySpendingUsd`);
 await page.waitForSelector(".map-key");
 check(
-  "SIPRI map: no Share map button, credit and terms shown",
-  (await page.$(".map-key button:has-text('Share map')")) === null && (await page.$('.map-key .sipri-credit a[href="https://www.sipri.org/about/terms-and-conditions"]')) !== null,
+  "SIPRI map: Share map button, credit and terms shown",
+  (await page.$(".map-key button:has-text('Share map')")) !== null && (await page.$('.map-key .sipri-credit a[href="https://www.sipri.org/about/terms-and-conditions"]')) !== null,
 );
 await page.evaluate(() => localStorage.clear());
 
@@ -511,6 +511,14 @@ check("link opens comparison", (await page.textContent(".compare-header")).inclu
 await page.waitForTimeout(300);
 check("link focuses camera on the country (center is Japan)", near(await pixel(W / 2, H / 2), COLORS.selected), String(await pixel(W / 2, H / 2)));
 
+// The embed never shows SIPRI figures (src/data/sipri.ts).
+const embedPage = await browser.newPage();
+await embedPage.goto(`${URL}embed.html?c=USA&vs=CHN`);
+await embedPage.waitForSelector("body *");
+await embedPage.waitForTimeout(500);
+check("embed: no military figures", !/military|SIPRI/i.test(await embedPage.innerText("body")));
+await embedPage.close();
+
 // ---------- share card ----------
 await page.click(".share-button");
 await page.waitForSelector(".share-preview img");
@@ -521,7 +529,10 @@ await page.waitForFunction(() => !document.querySelector(".share-link").textCont
 check("share link is the comparison page", (await page.textContent(".share-link")).endsWith("/compare/japan-vs-south-korea/"), await page.textContent(".share-link"));
 // One card per info panel section when comparing.
 const sectionTabs = await page.$$eval(".card-tabs button", (els) => els.map((e) => e.textContent).join("|"));
-check("comparison card per section, none for SIPRI's Military", sectionTabs === "Power Level|Government|Population|Economy|Trade|Resources|Agriculture|Power generation", sectionTabs);
+check("comparison card per section", sectionTabs === "Power Level|Government|Population|Economy|Military|Trade|Resources|Agriculture|Power generation", sectionTabs);
+await page.click(".card-tabs button >> text=Military");
+await page.waitForFunction(() => document.querySelector(".share-actions a[download]")?.getAttribute("download") === "world-tracker-jpn-vs-kor-military.png");
+check("Military card is shareable", true);
 await page.click(".card-tabs button >> text=Economy");
 await page.waitForFunction(() => document.querySelector(".share-actions a[download]")?.getAttribute("download") === "world-tracker-jpn-vs-kor-economy.png");
 check("economy comparison card", true);
@@ -712,7 +723,7 @@ await page.waitForSelector(".power-card");
 check("Map returns to the same view", page.url().endsWith("?c=FRA&vs=DEU"), page.url());
 
 // ---------- Higher or Lower (play.html) ----------
-const summary = await (await fetch(`${URL}data/summary.json`)).json();
+const summary = (await (await fetch(`${URL}data/summary.json`)).json()).countries;
 const valueOf = (id, key) => summary.find((s) => s.id === id)[key];
 const gameState = () =>
   page.evaluate(() => {

@@ -12,6 +12,7 @@
 // Colors are the card's own (A pink-red, B sky blue, as everywhere: red = A, blue = B; teal = better), not the map
 // colors, so every card looks the same whatever map style the sharer uses.
 
+import { drawSipriCredit } from "./sipriCredit";
 import { barWidths, winner } from "../ui/info/Compare";
 import type { ComparisonSection, Headline, NumberRow, Row } from "./comparisonSections";
 import { fadeOut, fitFont, layer, measure, mix, text, withAlpha } from "./draw";
@@ -56,6 +57,9 @@ export function drawComparison(ctx: CanvasRenderingContext2D, a: CardSide, b: Ca
   const top = 339 + ((6 - section.rows.length) * 37) / 2;
   section.rows.forEach((r, i) => row(ctx, r, top + i * 37));
 
+  if (section.id === "military" || section.id === "powerLevel") {
+    drawSipriCredit(ctx, WIDTH / 2, 584); // the Power Level rows include the military pillar
+  }
   text(ctx, "WORLD TRACKER", PADDING, 603, 14, 800, TEXT, "left", 0.14);
   text(ctx, siteLabel, WIDTH - PADDING, 603, 14, 500, "rgba(255, 255, 255, 0.55)", "right");
 }

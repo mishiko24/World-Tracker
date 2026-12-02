@@ -1,7 +1,7 @@
 // Pieces shared by the game modes: data loading, the country card, sharing a score.
 
 import { useEffect, useState, type ReactNode } from "react";
-import type { CountrySummary } from "../data/countryData";
+import type { CountrySummary, SummaryFile } from "../data/countryData";
 import type { Nearby } from "../data/sitePages";
 import { flagUrl } from "../ui/Flag";
 
@@ -26,7 +26,8 @@ async function fetchJson<T>(path: string): Promise<T> {
 export function useGameData(): GameData | null {
   const [data, setData] = useState<GameData | null>(null);
   useEffect(() => {
-    Promise.all([fetchJson<CountrySummary[]>("data/summary.json"), fetchJson<Nearby>("data/nearby.json")]).then(([summaries, nearby]) => {
+    Promise.all([fetchJson<SummaryFile>("data/summary.json"), fetchJson<Nearby>("data/nearby.json")]).then(([summary, nearby]) => {
+      const summaries = summary.countries;
       setData({
         pool: summaries.filter((s) => s.powerLevel !== null && s.population !== null && s.population >= POOL_MIN_POPULATION),
         nearby,

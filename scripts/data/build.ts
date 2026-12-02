@@ -24,9 +24,11 @@ import type {
   Resource,
   ResourceInfo,
   SourceId,
+  SummaryFile,
   TextFact,
 } from "../../src/data/countryData.ts";
 import { STAPLES } from "../../src/data/countryData.ts";
+import { SIPRI_DATA_LICENCE } from "../../src/data/sipri.ts";
 import type { TradeGroupId } from "../../src/data/trade.ts";
 import { productName } from "../../src/data/tradeNames.ts";
 import { loadCountries } from "./lib/countries.ts";
@@ -321,6 +323,7 @@ for (const c of countries) {
     id: c.id,
     name: c.name,
     builtAt,
+    licence: SIPRI_DATA_LICENCE,
     powerLevel: null, // filled below, needs every country
     government: buildGovernment(c.id),
     population,
@@ -434,10 +437,12 @@ function resourceColumns(): ResourceInfo[] {
   const minerals = usable.filter((r) => r.category === "mineral").sort((a, b) => a.name.localeCompare(b.name));
   return [...energy, ...minerals];
 }
-writeFileSync(SUMMARY_FILE, JSON.stringify(summary));
+const summaryFile: SummaryFile = { licence: SIPRI_DATA_LICENCE, countries: summary };
+writeFileSync(SUMMARY_FILE, JSON.stringify(summaryFile));
 
 const meta: DataMeta = {
   builtAt,
+  licence: SIPRI_DATA_LICENCE,
   powerLevelVersion: POWER_LEVEL_VERSION,
   countries: all.length,
   scored: all.filter((d) => d.powerLevel !== null).length,

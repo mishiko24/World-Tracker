@@ -19,6 +19,7 @@ import {
   PILLAR_ORDER,
   type CountryData,
   type CountrySummary,
+  type SummaryFile,
   type DataMeta,
   type NumberFact,
   SOURCES,
@@ -72,7 +73,7 @@ export function buildPages(dist: string): { cards: CardJob[]; pages: number } {
     rmSync(`${dist}/${folder}`, { recursive: true, force: true });
   }
   const meta = readJson<DataMeta>(`${dist}/data/meta.json`);
-  const summaries = readJson<CountrySummary[]>(`${dist}/data/summary.json`);
+  const summaries = readJson<SummaryFile>(`${dist}/data/summary.json`).countries;
   const countries = summaries.map((s) => readJson<CountryData>(`${dist}/data/countries/${s.id}.json`));
   const byId = new Map(countries.map((d) => [d.id, d]));
 
@@ -107,7 +108,6 @@ export function buildPages(dist: string): { cards: CardJob[]; pages: number } {
       const path = `rank/${column.slug}/`;
       write(dist, path, rankPage(site, column, path));
       paths.push(path);
-      if (isSipriColumn(column.id)) continue; // no map image of SIPRI figures (src/data/sipri.ts)
       const mapPath = `map/${column.slug}/`;
       const mapCard = `cards/map-${column.slug}.jpg`;
       cards.push({ file: mapCard, map: column.id });
@@ -588,7 +588,7 @@ function rankPage(site: Site, column: NumberColumn, path: string): string {
     body:
       `<h1>Countries by ${escape(label)}</h1><p class="lead">${ranked.length} countries, highest first. Latest available year for each country.</p>` +
       `<a class="cta" href="${root}?view=list&amp;sort=${column.id}.desc">Open this ranking in the interactive list</a> ` +
-      (isSipriColumn(column.id) ? "" : `<a class="cta secondary" href="${root}map/${column.slug}/">See it on a world map</a>`) +
+      `<a class="cta secondary" href="${root}map/${column.slug}/">See it on a world map</a>` +
       `<table class="list ranking"><thead><tr><th>#</th><th>Country</th><th>${escape(label)}</th></tr></thead><tbody>${ranked
         .map((r, i) => `<tr><td>${i + 1}</td><td>${countryLink(site, root, r.d.id)}</td><td>${escape(column.format(r.value))}</td></tr>`)
         .join("")}</tbody></table>` +
@@ -642,7 +642,7 @@ function hubPage(site: Site): string {
             `<h3>${escape(g.group.label)}</h3><ul class="link-grid">${g.columns
               .map(
                 (c) =>
-                  `<li><a href="${root}rank/${c.slug}/">Countries by ${escape(c.fullLabel)}</a>${isSipriColumn(c.id) ? "" : ` · <a href="${root}map/${c.slug}/">map</a>`}</li>`,
+                  `<li><a href="${root}rank/${c.slug}/">Countries by ${escape(c.fullLabel)}</a> · <a href="${root}map/${c.slug}/">map</a></li>`,
               )
               .join("")}</ul>`,
         )
