@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-19T14:36:16.920Z",
+ "fetchedAt": "2026-12-03T02:14:53.553Z",
  "byCountry": {
   "ZWE": {
    "headOfState": "Emmerson Mnangagwa",
@@ -222,7 +222,7 @@
    "headOfState": "Charles III",
    "headOfStateParty": null,
    "headOfGovernment": "Andy Burnham",
-   "headOfGovernmentParty": "Labour Party",
+   "headOfGovernmentParty": "Co-operative Party",
    "factbookCode": "united-kingdom"
   },
   "ARE": {
@@ -457,8 +457,8 @@
    "factbookCode": "seychelles"
   },
   "SRB": {
-   "headOfState": "Ana Brnabić",
-   "headOfStateParty": "Serbian Progressive Party",
+   "headOfState": "Q142195374",
+   "headOfStateParty": "Students' List",
    "headOfGovernment": "Đuro Macut",
    "headOfGovernmentParty": "independent politician",
    "factbookCode": "serbia"
@@ -495,7 +495,7 @@
    "headOfState": "Va'aletoa Sualauvi II",
    "headOfStateParty": "independent politician",
    "headOfGovernment": "Fiamē Naomi Mataʻafa",
-   "headOfGovernmentParty": "Faʻatuatua i le Atua Samoa ua Tasi",
+   "headOfGovernmentParty": "Samoa Uniting Party",
    "factbookCode": "samoa"
   },
   "VCT": {
@@ -696,7 +696,7 @@
   },
   "NPL": {
    "headOfState": "Ram Chandra Poudel",
-   "headOfStateParty": "Nepali Congress",
+   "headOfStateParty": "independent politician",
    "headOfGovernment": "Pushpa Kamal Dahal",
    "headOfGovernmentParty": "Communist Party of Nepal (Maoist Centre)",
    "factbookCode": "nepal"
@@ -1542,8 +1542,8 @@
    "factbookCode": "barbados"
   },
   "BGD": {
-   "headOfState": "Mohammad Shahabuddin",
-   "headOfStateParty": null,
+   "headOfState": "Mirza Fakhrul Islam Alamgir",
+   "headOfStateParty": "Bangladesh Nationalist Party",
    "headOfGovernment": "Tarique Rahman",
    "headOfGovernmentParty": "Bangladesh Nationalist Party",
    "factbookCode": "bangladesh"

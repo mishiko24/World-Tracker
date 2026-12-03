@@ -1,30 +1,8 @@
 {
- "fetchedAt": "2026-11-23T16:02:29.599Z",
+ "fetchedAt": "2026-12-03T02:14:55.432Z",
  "byCountry": {
   "ZWE": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     0.9
-    ],
-    [
-     2023,
-     0.3
-    ],
-    [
-     2024,
-     0.4
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 30000,
@@ -34,28 +12,6 @@
   },
   "ZMB": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.2
-    ],
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.3
-    ]
-   ],
    "personnel": {
     "low": 16000,
     "high": 16000,
@@ -65,33 +21,10 @@
   },
   "YEM": {
    "governmentType": "in transition",
-   "militarySpending": [],
    "personnel": null
   },
   "VNM": {
    "governmentType": "communist party-led state",
-   "militarySpending": [
-    [
-     2019,
-     2.3
-    ],
-    [
-     2020,
-     2.4
-    ],
-    [
-     2021,
-     2.3
-    ],
-    [
-     2022,
-     2.3
-    ],
-    [
-     2023,
-     1.8
-    ]
-   ],
    "personnel": {
     "low": 450000,
     "high": 450000,
@@ -101,28 +34,6 @@
   },
   "VEN": {
    "governmentType": "federal presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     0.3
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.5
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 125000,
     "high": 150000,
@@ -132,38 +43,14 @@
   },
   "VAT": {
    "governmentType": "ecclesiastical elective monarchy; self-described as an \"absolute monarchy\"",
-   "militarySpending": [],
    "personnel": null
   },
   "VUT": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "UZB": {
    "governmentType": "presidential republic; highly authoritarian",
-   "militarySpending": [
-    [
-     2015,
-     2.5
-    ],
-    [
-     2016,
-     2.5
-    ],
-    [
-     2017,
-     2.7
-    ],
-    [
-     2018,
-     2.9
-    ],
-    [
-     2019,
-     2.8
-    ]
-   ],
    "personnel": {
     "low": 50000,
     "high": 50000,
@@ -173,28 +60,6 @@
   },
   "URY": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2.3
-    ],
-    [
-     2022,
-     2
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2.1
-    ]
-   ],
    "personnel": {
     "low": 23000,
     "high": 23000,
@@ -204,63 +69,34 @@
   },
   "FSM": {
    "governmentType": "federal republic in free association with the US",
-   "militarySpending": [],
    "personnel": null
   },
   "MHL": {
    "governmentType": "mixed presidential-parliamentary system in free association with the US",
-   "militarySpending": [],
    "personnel": null
   },
   "MNP": {
    "governmentType": "a commonwealth in political union with and under the sovereignty of the US; republican form of government with separate executive, legislative, and judicial branches",
-   "militarySpending": [],
    "personnel": null
   },
   "VIR": {
    "governmentType": "unincorporated organized territory of the US with local self-government; republican form of territorial government with separate executive, legislative, and judicial branches",
-   "militarySpending": [],
    "personnel": null
   },
   "GUM": {
    "governmentType": "unincorporated organized territory of the US with local self-government; republican form of territorial government with separate executive, legislative, and judicial branches",
-   "militarySpending": [],
    "personnel": null
   },
   "ASM": {
    "governmentType": "unincorporated, unorganized Territory of the US with local self-government; republican form of territorial government with separate executive, legislative, and judicial branches",
-   "militarySpending": [],
    "personnel": null
   },
   "PRI": {
    "governmentType": "unincorporated organized territory of the US with local self-government; republican form of territorial government with separate executive, legislative, and judicial branches; note - reference Puerto Rican Federal Relations Act, 2 March 1917, as amended by Public Law 600, 3 July 1950",
-   "militarySpending": [],
    "personnel": null
   },
   "USA": {
    "governmentType": "constitutional federal republic",
-   "militarySpending": [
-    [
-     2021,
-     3.5
-    ],
-    [
-     2022,
-     3.2
-    ],
-    [
-     2023,
-     3.1
-    ],
-    [
-     2024,
-     3.2
-    ],
-    [
-     2025,
-     3.2
-    ]
-   ],
    "personnel": {
     "low": 1280000,
     "high": 1280000,
@@ -270,42 +106,34 @@
   },
   "SGS": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": null
   },
   "IOT": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": null
   },
   "SHN": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "PCN": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "AIA": {
    "governmentType": "parliamentary democracy (House of Assembly); self-governing overseas territory of the UK",
-   "militarySpending": [],
    "personnel": null
   },
   "FLK": {
    "governmentType": "parliamentary democracy (Legislative Assembly); self-governing overseas territory of the UK",
-   "militarySpending": [],
    "personnel": null
   },
   "CYM": {
    "governmentType": "parliamentary democracy; self-governing overseas territory of the UK",
-   "militarySpending": [],
    "personnel": null
   },
   "BMU": {
    "governmentType": "Overseas Territory of the UK with limited self-government; parliamentary democracy",
-   "militarySpending": [],
    "personnel": {
     "low": 350,
     "high": 350,
@@ -315,58 +143,30 @@
   },
   "VGB": {
    "governmentType": "Overseas Territory of the UK with limited self-government; parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "TCA": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "MSR": {
    "governmentType": "parliamentary democracy; self-governing overseas territory of the UK",
-   "militarySpending": [],
    "personnel": null
   },
   "JEY": {
    "governmentType": "parliamentary democracy (Assembly of the States of Jersey)",
-   "militarySpending": [],
    "personnel": null
   },
   "GGY": {
    "governmentType": "parliamentary democracy (States of Deliberation)",
-   "militarySpending": [],
    "personnel": null
   },
   "IMN": {
    "governmentType": "parliamentary democracy (Tynwald)",
-   "militarySpending": [],
    "personnel": null
   },
   "GBR": {
    "governmentType": "parliamentary constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2021,
-     2.3
-    ],
-    [
-     2022,
-     2.3
-    ],
-    [
-     2023,
-     2.3
-    ],
-    [
-     2024,
-     2.3
-    ],
-    [
-     2025,
-     2.4
-    ]
-   ],
    "personnel": {
     "low": 138000,
     "high": 138000,
@@ -376,28 +176,6 @@
   },
   "ARE": {
    "governmentType": "federation of monarchies",
-   "militarySpending": [
-    [
-     2020,
-     6.1
-    ],
-    [
-     2021,
-     4.5
-    ],
-    [
-     2022,
-     4
-    ],
-    [
-     2023,
-     4.3
-    ],
-    [
-     2024,
-     4
-    ]
-   ],
    "personnel": {
     "low": 65000,
     "high": 65000,
@@ -407,28 +185,6 @@
   },
   "UKR": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2017,
-     3.1
-    ],
-    [
-     2018,
-     3.1
-    ],
-    [
-     2019,
-     3.4
-    ],
-    [
-     2020,
-     4.4
-    ],
-    [
-     2021,
-     4
-    ]
-   ],
    "personnel": {
     "low": 850000,
     "high": 1000000,
@@ -438,28 +194,6 @@
   },
   "UGA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2019,
-     1.7
-    ],
-    [
-     2020,
-     2.5
-    ],
-    [
-     2021,
-     2.5
-    ],
-    [
-     2022,
-     2.2
-    ],
-    [
-     2023,
-     2
-    ]
-   ],
    "personnel": {
     "low": 45000,
     "high": 45000,
@@ -469,28 +203,6 @@
   },
   "TKM": {
    "governmentType": "presidential republic; authoritarian",
-   "militarySpending": [
-    [
-     2015,
-     1.5
-    ],
-    [
-     2016,
-     1.8
-    ],
-    [
-     2017,
-     1.8
-    ],
-    [
-     2018,
-     1.8
-    ],
-    [
-     2019,
-     1.9
-    ]
-   ],
    "personnel": {
     "low": 35000,
     "high": 35000,
@@ -500,28 +212,6 @@
   },
   "TUR": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     1.6
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     2.1
-    ],
-    [
-     2025,
-     2.3
-    ]
-   ],
    "personnel": {
     "low": 495000,
     "high": 495000,
@@ -531,28 +221,6 @@
   },
   "TUN": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     3
-    ],
-    [
-     2022,
-     2.7
-    ],
-    [
-     2023,
-     2.5
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 35000,
     "high": 35000,
@@ -562,28 +230,6 @@
   },
   "TTO": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     1
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.9
-    ]
-   ],
    "personnel": {
     "low": 5000,
     "high": 5000,
@@ -593,28 +239,6 @@
   },
   "TON": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     2.1
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     1.8
-    ]
-   ],
    "personnel": {
     "low": 600,
     "high": 600,
@@ -624,28 +248,6 @@
   },
   "TGO": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.8
-    ],
-    [
-     2021,
-     2.8
-    ],
-    [
-     2022,
-     4
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     2.2
-    ]
-   ],
    "personnel": {
     "low": 20000,
     "high": 20000,
@@ -655,28 +257,6 @@
   },
   "TLS": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.8
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     2.5
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -686,28 +266,6 @@
   },
   "THA": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.1
-    ]
-   ],
    "personnel": {
     "low": 350000,
     "high": 350000,
@@ -717,28 +275,6 @@
   },
   "TZA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.2
-    ],
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.3
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -748,28 +284,6 @@
   },
   "TJK": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.9
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     1.8
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -779,28 +293,6 @@
   },
   "TWN": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.1
-    ],
-    [
-     2021,
-     2.1
-    ],
-    [
-     2022,
-     2.1
-    ],
-    [
-     2023,
-     2.5
-    ],
-    [
-     2024,
-     2.4
-    ]
-   ],
    "personnel": {
     "low": 170000,
     "high": 170000,
@@ -810,54 +302,10 @@
   },
   "SYR": {
    "governmentType": "transitional presidential republic",
-   "militarySpending": [
-    [
-     2015,
-     7.2
-    ],
-    [
-     2016,
-     6.9
-    ],
-    [
-     2017,
-     6.8
-    ],
-    [
-     2018,
-     6.7
-    ],
-    [
-     2019,
-     6.5
-    ]
-   ],
    "personnel": null
   },
   "CHE": {
    "governmentType": "federal republic (formally a confederation)",
-   "militarySpending": [
-    [
-     2020,
-     0.7
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 145000,
     "high": 145000,
@@ -867,28 +315,6 @@
   },
   "SWE": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.5
-    ],
-    [
-     2023,
-     1.7
-    ],
-    [
-     2024,
-     2.3
-    ],
-    [
-     2025,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -898,28 +324,6 @@
   },
   "SWZ": {
    "governmentType": "absolute monarchy",
-   "militarySpending": [
-    [
-     2020,
-     1.8
-    ],
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.4
-    ],
-    [
-     2024,
-     1.4
-    ]
-   ],
    "personnel": {
     "low": 3000,
     "high": 3000,
@@ -929,28 +333,6 @@
   },
   "SUR": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2015,
-     1.4
-    ],
-    [
-     2016,
-     1.2
-    ],
-    [
-     2017,
-     1.1
-    ],
-    [
-     2018,
-     1.1
-    ],
-    [
-     2019,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -960,28 +342,6 @@
   },
   "SDS": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 150000,
     "high": 200000,
@@ -991,54 +351,10 @@
   },
   "SDN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2017,
-     3.6
-    ],
-    [
-     2018,
-     2
-    ],
-    [
-     2019,
-     2.4
-    ],
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1
-    ]
-   ],
    "personnel": null
   },
   "LKA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     1.9
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 210000,
     "high": 210000,
@@ -1048,28 +364,6 @@
   },
   "ESP": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.4
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 120000,
     "high": 120000,
@@ -1079,28 +373,6 @@
   },
   "KOR": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     2.4
-    ],
-    [
-     2022,
-     2.4
-    ],
-    [
-     2023,
-     2.4
-    ],
-    [
-     2024,
-     2.4
-    ],
-    [
-     2025,
-     2.3
-    ]
-   ],
    "personnel": {
     "low": 500000,
     "high": 500000,
@@ -1110,28 +382,6 @@
   },
   "ZAF": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 65000,
     "high": 70000,
@@ -1141,28 +391,6 @@
   },
   "SOM": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2017,
-     5.9
-    ],
-    [
-     2018,
-     6
-    ],
-    [
-     2019,
-     5.6
-    ],
-    [
-     2020,
-     6
-    ],
-    [
-     2021,
-     6
-    ]
-   ],
    "personnel": {
     "low": 20000,
     "high": 20000,
@@ -1172,33 +400,10 @@
   },
   "SLB": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": null
   },
   "SVK": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     1.8
-    ],
-    [
-     2024,
-     2
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 17000,
     "high": 17000,
@@ -1208,28 +413,6 @@
   },
   "SVN": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.4
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 6000,
     "high": 6000,
@@ -1239,28 +422,6 @@
   },
   "SGP": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     3
-    ],
-    [
-     2022,
-     3
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     3
-    ]
-   ],
    "personnel": {
     "low": 55000,
     "high": 55000,
@@ -1270,28 +431,6 @@
   },
   "SLE": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.3
-    ],
-    [
-     2021,
-     0.3
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.5
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -1301,28 +440,6 @@
   },
   "SYC": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 500,
     "high": 500,
@@ -1332,28 +449,6 @@
   },
   "SRB": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2.2
-    ],
-    [
-     2022,
-     2.2
-    ],
-    [
-     2023,
-     2.4
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -1363,28 +458,6 @@
   },
   "SEN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.6
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -1394,28 +467,6 @@
   },
   "SAU": {
    "governmentType": "absolute monarchy",
-   "militarySpending": [
-    [
-     2020,
-     8
-    ],
-    [
-     2021,
-     7
-    ],
-    [
-     2022,
-     6.5
-    ],
-    [
-     2023,
-     7
-    ],
-    [
-     2024,
-     7.1
-    ]
-   ],
    "personnel": {
     "low": 250000,
     "high": 250000,
@@ -1425,7 +476,6 @@
   },
   "STP": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [],
    "personnel": {
     "low": 500,
     "high": 500,
@@ -1435,27 +485,22 @@
   },
   "SMR": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "WSM": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "VCT": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": null
   },
   "LCA": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": null
   },
   "KNA": {
    "governmentType": "federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": {
     "low": 200,
     "high": 200,
@@ -1465,28 +510,6 @@
   },
   "RWA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.3
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.3
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 35000,
@@ -1496,28 +519,6 @@
   },
   "RUS": {
    "governmentType": "semi-presidential federation",
-   "militarySpending": [
-    [
-     2020,
-     4
-    ],
-    [
-     2021,
-     4
-    ],
-    [
-     2022,
-     4.5
-    ],
-    [
-     2023,
-     5
-    ],
-    [
-     2024,
-     7
-    ]
-   ],
    "personnel": {
     "low": 1100000,
     "high": 1200000,
@@ -1527,28 +528,6 @@
   },
   "ROU": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     1.9
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     2.2
-    ],
-    [
-     2025,
-     2.3
-    ]
-   ],
    "personnel": {
     "low": 70000,
     "high": 70000,
@@ -1558,28 +537,6 @@
   },
   "QAT": {
    "governmentType": "absolute monarchy",
-   "militarySpending": [
-    [
-     2019,
-     3.4
-    ],
-    [
-     2020,
-     4
-    ],
-    [
-     2021,
-     4
-    ],
-    [
-     2022,
-     5
-    ],
-    [
-     2023,
-     5
-    ]
-   ],
    "personnel": {
     "low": 15000,
     "high": 15000,
@@ -1589,28 +546,6 @@
   },
   "PRT": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.6
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -1620,28 +555,6 @@
   },
   "POL": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     2.2
-    ],
-    [
-     2022,
-     2.2
-    ],
-    [
-     2023,
-     3.3
-    ],
-    [
-     2024,
-     3.8
-    ],
-    [
-     2025,
-     4.5
-    ]
-   ],
    "personnel": {
     "low": 235000,
     "high": 235000,
@@ -1651,28 +564,6 @@
   },
   "PHL": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.7
-    ]
-   ],
    "personnel": {
     "low": 145000,
     "high": 145000,
@@ -1682,28 +573,6 @@
   },
   "PER": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.2
-    ],
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 85000,
     "high": 85000,
@@ -1713,28 +582,6 @@
   },
   "PRY": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.8
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 15000,
     "high": 15000,
@@ -1744,28 +591,6 @@
   },
   "PNG": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     0.4
-    ],
-    [
-     2021,
-     0.4
-    ],
-    [
-     2022,
-     0.3
-    ],
-    [
-     2023,
-     0.3
-    ],
-    [
-     2024,
-     0.3
-    ]
-   ],
    "personnel": {
     "low": 4000,
     "high": 4000,
@@ -1775,28 +600,6 @@
   },
   "PAN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.1
-    ],
-    [
-     2024,
-     1.1
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 30000,
@@ -1806,33 +609,10 @@
   },
   "PLW": {
    "governmentType": "presidential republic in free association with the US",
-   "militarySpending": [],
    "personnel": null
   },
   "PAK": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     4
-    ],
-    [
-     2021,
-     4
-    ],
-    [
-     2022,
-     4
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 650000,
     "high": 650000,
@@ -1842,28 +622,6 @@
   },
   "OMN": {
    "governmentType": "absolute monarchy",
-   "militarySpending": [
-    [
-     2020,
-     11
-    ],
-    [
-     2021,
-     8
-    ],
-    [
-     2022,
-     5.5
-    ],
-    [
-     2023,
-     5.5
-    ],
-    [
-     2024,
-     6
-    ]
-   ],
    "personnel": {
     "low": 40000,
     "high": 40000,
@@ -1873,28 +631,6 @@
   },
   "NOR": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.5
-    ],
-    [
-     2023,
-     1.8
-    ],
-    [
-     2024,
-     2.3
-    ],
-    [
-     2025,
-     3.4
-    ]
-   ],
    "personnel": {
     "low": 27000,
     "high": 27000,
@@ -1904,7 +640,6 @@
   },
   "PRK": {
    "governmentType": "dictatorship, single-party communist state",
-   "militarySpending": [],
    "personnel": {
     "low": 1300000,
     "high": 1300000,
@@ -1914,28 +649,6 @@
   },
   "NGA": {
    "governmentType": "federal presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.6
-    ],
-    [
-     2021,
-     0.6
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 140000,
     "high": 140000,
@@ -1945,28 +658,6 @@
   },
   "NER": {
    "governmentType": "formerly, semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     1.8
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2.2
-    ]
-   ],
    "personnel": {
     "low": 50000,
     "high": 50000,
@@ -1976,28 +667,6 @@
   },
   "NIC": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.6
-    ],
-    [
-     2021,
-     0.6
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.5
-    ]
-   ],
    "personnel": {
     "low": 12000,
     "high": 12000,
@@ -2007,28 +676,6 @@
   },
   "NZL": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 8800,
     "high": 8800,
@@ -2038,38 +685,14 @@
   },
   "NIU": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "COK": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "NLD": {
    "governmentType": "parliamentary constitutional monarchy; part of the Kingdom of the Netherlands",
-   "militarySpending": [
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     2
-    ],
-    [
-     2025,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 43000,
     "high": 43000,
@@ -2079,38 +702,14 @@
   },
   "ABW": {
    "governmentType": "parliamentary democracy; part of the Kingdom of the Netherlands",
-   "militarySpending": [],
    "personnel": null
   },
   "CUW": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [],
    "personnel": null
   },
   "NPL": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1.3
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 95000,
     "high": 95000,
@@ -2120,33 +719,10 @@
   },
   "NRU": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "NAM": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     3.4
-    ],
-    [
-     2021,
-     3
-    ],
-    [
-     2022,
-     3
-    ],
-    [
-     2023,
-     2.8
-    ],
-    [
-     2024,
-     2.8
-    ]
-   ],
    "personnel": {
     "low": 12000,
     "high": 12000,
@@ -2156,28 +732,6 @@
   },
   "MOZ": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 12000,
     "high": 12000,
@@ -2187,28 +741,6 @@
   },
   "MAR": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     4.5
-    ],
-    [
-     2021,
-     4.5
-    ],
-    [
-     2022,
-     4.5
-    ],
-    [
-     2023,
-     4
-    ],
-    [
-     2024,
-     4
-    ]
-   ],
    "personnel": {
     "low": 220000,
     "high": 220000,
@@ -2218,33 +750,10 @@
   },
   "SAH": {
    "governmentType": "legal status of territory and issue of sovereignty unresolved; territory contested by Morocco and Polisario Front (Popular Front for the Liberation of the Saguia el Hamra and Rio de Oro), which in February 1976 formally proclaimed a government-in-exile of the Sahrawi Arab Democratic Republic (SADR), near Tindouf, Algeria, led by President Mohamed ABDELAZIZ until his death in May 2016; current President Brahim GHALI elected in July 2016; territory partitioned between Morocco and Mauritania in April 1976 when Spain withdrew, with Morocco acquiring northern two-thirds; Mauritania, under pressure from Polisario guerrillas, abandoned all claims to its portion in August 1979; Morocco moved to occupy that sector shortly thereafter and has since asserted administrative control; the Polisario's government-in-exile was seated as an Organization of African Unity (OAU) member in 1984; Morocco between 1980 and 1987 built a fortified sand berm delineating the roughly 75% of Western Sahara west of the barrier that currently is controlled by Morocco; guerrilla activities continued sporadically until a UN-monitored cease-fire was implemented on 6 September 1991 (Security Council Resolution 690) by the United Nations Mission for the Referendum in Western Sahara (MINURSO)",
-   "militarySpending": [],
    "personnel": null
   },
   "MNE": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.6
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.7
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -2254,28 +763,6 @@
   },
   "MNG": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.8
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 20000,
@@ -2285,28 +772,6 @@
   },
   "MDA": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.4
-    ],
-    [
-     2021,
-     0.4
-    ],
-    [
-     2022,
-     0.4
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 6500,
     "high": 6500,
@@ -2316,33 +781,10 @@
   },
   "MCO": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [],
    "personnel": null
   },
   "MEX": {
    "governmentType": "federal presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.6
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.9
-    ]
-   ],
    "personnel": {
     "low": 260000,
     "high": 260000,
@@ -2352,33 +794,10 @@
   },
   "MUS": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "MRT": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.5
-    ],
-    [
-     2021,
-     2.4
-    ],
-    [
-     2022,
-     2.5
-    ],
-    [
-     2023,
-     2.5
-    ],
-    [
-     2024,
-     2.4
-    ]
-   ],
    "personnel": {
     "low": 17000,
     "high": 17000,
@@ -2388,28 +807,6 @@
   },
   "MLT": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.6
-    ],
-    [
-     2021,
-     0.5
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.5
-    ],
-    [
-     2024,
-     0.5
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -2419,28 +816,6 @@
   },
   "MLI": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     3.4
-    ],
-    [
-     2021,
-     3.4
-    ],
-    [
-     2022,
-     3.5
-    ],
-    [
-     2023,
-     4
-    ],
-    [
-     2024,
-     4.3
-    ]
-   ],
    "personnel": {
     "low": 35000,
     "high": 40000,
@@ -2450,7 +825,6 @@
   },
   "MDV": {
    "governmentType": "presidential republic",
-   "militarySpending": [],
    "personnel": {
     "low": 3000,
     "high": 4000,
@@ -2460,28 +834,6 @@
   },
   "MYS": {
    "governmentType": "federal parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     0.9
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 110000,
     "high": 110000,
@@ -2491,28 +843,6 @@
   },
   "MWI": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.9
-    ],
-    [
-     2021,
-     0.9
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -2522,28 +852,6 @@
   },
   "MDG": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.7
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 13000,
     "high": 13000,
@@ -2553,28 +861,6 @@
   },
   "MKD": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.7
-    ],
-    [
-     2024,
-     1.9
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 6000,
     "high": 6000,
@@ -2584,28 +870,6 @@
   },
   "LUX": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     0.5
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     1.1
-    ],
-    [
-     2024,
-     1.2
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 900,
     "high": 900,
@@ -2615,28 +879,6 @@
   },
   "LTU": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2.4
-    ],
-    [
-     2023,
-     2.7
-    ],
-    [
-     2024,
-     3.1
-    ],
-    [
-     2025,
-     4
-    ]
-   ],
    "personnel": {
     "low": 20000,
     "high": 20000,
@@ -2646,38 +888,14 @@
   },
   "LIE": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [],
    "personnel": null
   },
   "LBY": {
    "governmentType": "in transition",
-   "militarySpending": [],
    "personnel": null
   },
   "LBR": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.5
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -2687,28 +905,6 @@
   },
   "LSO": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -2718,28 +914,6 @@
   },
   "LBN": {
    "governmentType": "parliamentary democratic republic",
-   "militarySpending": [
-    [
-     2018,
-     5.1
-    ],
-    [
-     2019,
-     4.7
-    ],
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     3.2
-    ],
-    [
-     2022,
-     2.9
-    ]
-   ],
    "personnel": {
     "low": 70000,
     "high": 70000,
@@ -2749,28 +923,6 @@
   },
   "LVA": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     2.2
-    ],
-    [
-     2022,
-     2.3
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     3.4
-    ],
-    [
-     2025,
-     3.7
-    ]
-   ],
    "personnel": {
     "low": 9000,
     "high": 9000,
@@ -2780,28 +932,6 @@
   },
   "LAO": {
    "governmentType": "communist party-led state",
-   "militarySpending": [
-    [
-     2015,
-     0.2
-    ],
-    [
-     2016,
-     0.2
-    ],
-    [
-     2017,
-     0.2
-    ],
-    [
-     2018,
-     0.2
-    ],
-    [
-     2019,
-     0.2
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 30000,
@@ -2811,28 +941,6 @@
   },
   "KGZ": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     2.8
-    ],
-    [
-     2022,
-     3
-    ],
-    [
-     2023,
-     3.5
-    ],
-    [
-     2024,
-     3
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 15000,
@@ -2842,28 +950,6 @@
   },
   "KWT": {
    "governmentType": "constitutional monarchy (emirate)",
-   "militarySpending": [
-    [
-     2020,
-     6.3
-    ],
-    [
-     2021,
-     6.5
-    ],
-    [
-     2022,
-     4.5
-    ],
-    [
-     2023,
-     4.8
-    ],
-    [
-     2024,
-     4.9
-    ]
-   ],
    "personnel": {
     "low": 17000,
     "high": 17000,
@@ -2873,28 +959,6 @@
   },
   "KOS": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 3300,
     "high": 3300,
@@ -2904,33 +968,10 @@
   },
   "KIR": {
    "governmentType": "presidential republic",
-   "militarySpending": [],
    "personnel": null
   },
   "KEN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.2
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1.1
-    ],
-    [
-     2024,
-     1.1
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -2940,28 +981,6 @@
   },
   "KAZ": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     0.9
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.9
-    ]
-   ],
    "personnel": {
     "low": 50000,
     "high": 50000,
@@ -2971,28 +990,6 @@
   },
   "JOR": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     5
-    ],
-    [
-     2021,
-     5
-    ],
-    [
-     2022,
-     4.8
-    ],
-    [
-     2023,
-     4.5
-    ],
-    [
-     2024,
-     4.5
-    ]
-   ],
    "personnel": {
     "low": 100000,
     "high": 100000,
@@ -3002,28 +999,6 @@
   },
   "JPN": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.4
-    ]
-   ],
    "personnel": {
     "low": 230000,
     "high": 240000,
@@ -3033,28 +1008,6 @@
   },
   "JAM": {
    "governmentType": "parliamentary democracy (Parliament) under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     1.7
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.4
-    ]
-   ],
    "personnel": {
     "low": 4000,
     "high": 4000,
@@ -3064,28 +1017,6 @@
   },
   "ITA": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.5
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.5
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 170000,
     "high": 170000,
@@ -3095,28 +1026,6 @@
   },
   "ISR": {
    "governmentType": "parliamentary democracy",
-   "militarySpending": [
-    [
-     2020,
-     5
-    ],
-    [
-     2021,
-     5
-    ],
-    [
-     2022,
-     4.5
-    ],
-    [
-     2023,
-     5
-    ],
-    [
-     2024,
-     8
-    ]
-   ],
    "personnel": {
     "low": 170000,
     "high": 170000,
@@ -3126,7 +1035,6 @@
   },
   "PSX": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": {
     "low": 28000,
     "high": 28000,
@@ -3136,28 +1044,6 @@
   },
   "IRL": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.3
-    ],
-    [
-     2021,
-     0.3
-    ],
-    [
-     2022,
-     0.3
-    ],
-    [
-     2023,
-     0.2
-    ],
-    [
-     2024,
-     0.2
-    ]
-   ],
    "personnel": {
     "low": 7500,
     "high": 7500,
@@ -3167,28 +1053,6 @@
   },
   "IRQ": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     3.2
-    ],
-    [
-     2021,
-     3
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     2.5
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 200000,
     "high": 200000,
@@ -3198,28 +1062,6 @@
   },
   "IRN": {
    "governmentType": "theocratic republic",
-   "militarySpending": [
-    [
-     2020,
-     2.1
-    ],
-    [
-     2021,
-     2.3
-    ],
-    [
-     2022,
-     2.5
-    ],
-    [
-     2023,
-     2.3
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 600000,
     "high": 600000,
@@ -3229,28 +1071,6 @@
   },
   "IDN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.8
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.8
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 400000,
     "high": 400000,
@@ -3260,28 +1080,6 @@
   },
   "IND": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     2.5
-    ],
-    [
-     2021,
-     2.2
-    ],
-    [
-     2022,
-     2.1
-    ],
-    [
-     2023,
-     2.3
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 1500000,
     "high": 1500000,
@@ -3291,33 +1089,10 @@
   },
   "ISL": {
    "governmentType": "unitary parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "HUN": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     2.1
-    ],
-    [
-     2024,
-     2.1
-    ],
-    [
-     2025,
-     2.1
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 30000,
@@ -3327,28 +1102,6 @@
   },
   "HND": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 15000,
     "high": 15000,
@@ -3358,7 +1111,6 @@
   },
   "HTI": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -3368,28 +1120,6 @@
   },
   "GUY": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1.2
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.9
-    ]
-   ],
    "personnel": {
     "low": 3500,
     "high": 3500,
@@ -3399,28 +1129,6 @@
   },
   "GNB": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 4000,
     "high": 4000,
@@ -3430,28 +1138,6 @@
   },
   "GIN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     2.1
-    ],
-    [
-     2024,
-     2.1
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 12000,
@@ -3461,28 +1147,6 @@
   },
   "GTM": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.4
-    ],
-    [
-     2021,
-     0.4
-    ],
-    [
-     2022,
-     0.4
-    ],
-    [
-     2023,
-     0.4
-    ],
-    [
-     2024,
-     0.4
-    ]
-   ],
    "personnel": {
     "low": 20000,
     "high": 20000,
@@ -3492,33 +1156,10 @@
   },
   "GRD": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": null
   },
   "GRC": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     3.7
-    ],
-    [
-     2022,
-     3.9
-    ],
-    [
-     2023,
-     2.8
-    ],
-    [
-     2024,
-     2.7
-    ],
-    [
-     2025,
-     2.9
-    ]
-   ],
    "personnel": {
     "low": 112000,
     "high": 112000,
@@ -3528,28 +1169,6 @@
   },
   "GHA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.4
-    ],
-    [
-     2021,
-     0.5
-    ],
-    [
-     2022,
-     0.4
-    ],
-    [
-     2023,
-     0.4
-    ],
-    [
-     2024,
-     0.4
-    ]
-   ],
    "personnel": {
     "low": 15000,
     "high": 20000,
@@ -3559,28 +1178,6 @@
   },
   "DEU": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.5
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     2
-    ],
-    [
-     2025,
-     2.4
-    ]
-   ],
    "personnel": {
     "low": 185000,
     "high": 185000,
@@ -3590,28 +1187,6 @@
   },
   "GEO": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.7
-    ],
-    [
-     2024,
-     1.7
-    ]
-   ],
    "personnel": {
     "low": 37000,
     "high": 37000,
@@ -3621,28 +1196,6 @@
   },
   "GMB": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.8
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 3000,
     "high": 4000,
@@ -3652,28 +1205,6 @@
   },
   "GAB": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.8
-    ],
-    [
-     2021,
-     1.7
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 7000,
     "high": 7000,
@@ -3683,28 +1214,6 @@
   },
   "FRA": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2021,
-     1.9
-    ],
-    [
-     2022,
-     1.9
-    ],
-    [
-     2023,
-     1.9
-    ],
-    [
-     2024,
-     2
-    ],
-    [
-     2025,
-     2.1
-    ]
-   ],
    "personnel": {
     "low": 200000,
     "high": 200000,
@@ -3714,63 +1223,34 @@
   },
   "SPM": {
    "governmentType": "parliamentary democracy (Territorial Council); overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "WLF": {
    "governmentType": "parliamentary democracy (Territorial Assembly); overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "MAF": {
    "governmentType": "parliamentary democracy (Territorial Council); overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "BLM": {
    "governmentType": "parliamentary democracy (Territorial Council); overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "PYF": {
    "governmentType": "parliamentary democracy (Assembly of French Polynesia); an overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "NCL": {
    "governmentType": "parliamentary democracy (Territorial Congress); an overseas collectivity of France",
-   "militarySpending": [],
    "personnel": null
   },
   "ATF": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": null
   },
   "FIN": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     2.1
-    ],
-    [
-     2024,
-     2.4
-    ],
-    [
-     2025,
-     2.8
-    ]
-   ],
    "personnel": {
     "low": 31000,
     "high": 31000,
@@ -3780,28 +1260,6 @@
   },
   "FJI": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.1
-    ],
-    [
-     2024,
-     1.4
-    ]
-   ],
    "personnel": {
     "low": 4000,
     "high": 4000,
@@ -3811,28 +1269,6 @@
   },
   "ETH": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.5
-    ],
-    [
-     2021,
-     0.5
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 150000,
     "high": 300000,
@@ -3842,28 +1278,6 @@
   },
   "EST": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2.2
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     3.4
-    ],
-    [
-     2025,
-     3.4
-    ]
-   ],
    "personnel": {
     "low": 7500,
     "high": 7500,
@@ -3873,28 +1287,6 @@
   },
   "ERI": {
    "governmentType": "authoritarian",
-   "militarySpending": [
-    [
-     2015,
-     10.6
-    ],
-    [
-     2016,
-     10.4
-    ],
-    [
-     2017,
-     10.3
-    ],
-    [
-     2018,
-     10.2
-    ],
-    [
-     2019,
-     10
-    ]
-   ],
    "personnel": {
     "low": 150000,
     "high": 200000,
@@ -3904,28 +1296,6 @@
   },
   "GNQ": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.6
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.6
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 2000,
     "high": 2000,
@@ -3935,28 +1305,6 @@
   },
   "SLV": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 25000,
@@ -3966,28 +1314,6 @@
   },
   "EGY": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.3
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 450000,
     "high": 450000,
@@ -3997,28 +1323,6 @@
   },
   "ECU": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.3
-    ],
-    [
-     2021,
-     2.4
-    ],
-    [
-     2022,
-     2.2
-    ],
-    [
-     2023,
-     2.3
-    ],
-    [
-     2024,
-     2.2
-    ]
-   ],
    "personnel": {
     "low": 40000,
     "high": 40000,
@@ -4028,28 +1332,6 @@
   },
   "DOM": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.8
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 55000,
     "high": 60000,
@@ -4059,33 +1341,10 @@
   },
   "DMA": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [],
    "personnel": null
   },
   "DJI": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2015,
-     2.5
-    ],
-    [
-     2016,
-     2.7
-    ],
-    [
-     2017,
-     3.3
-    ],
-    [
-     2018,
-     3.5
-    ],
-    [
-     2019,
-     3.5
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 12000,
@@ -4095,38 +1354,14 @@
   },
   "GRL": {
    "governmentType": "parliamentary democracy (Parliament of Greenland or Inatsisartut)",
-   "militarySpending": [],
    "personnel": null
   },
   "FRO": {
    "governmentType": "parliamentary democracy (Faroese Parliament); part of the Kingdom of Denmark",
-   "militarySpending": [],
    "personnel": null
   },
   "DNK": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.4
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2.3
-    ],
-    [
-     2025,
-     3.2
-    ]
-   ],
    "personnel": {
     "low": 17000,
     "high": 17000,
@@ -4136,28 +1371,6 @@
   },
   "CZE": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     2.1
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 28000,
     "high": 28000,
@@ -4167,28 +1380,6 @@
   },
   "CYP": {
    "governmentType": "Republic of Cyprus - presidential republic; self-declared \"Turkish Republic of Northern Cyprus\" (TRNC) - parliamentary republic with enhanced presidency",
-   "militarySpending": [
-    [
-     2020,
-     1.8
-    ],
-    [
-     2021,
-     1.8
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     1.8
-    ],
-    [
-     2024,
-     1.7
-    ]
-   ],
    "personnel": {
     "low": 12000,
     "high": 15000,
@@ -4198,28 +1389,6 @@
   },
   "CUB": {
    "governmentType": "communist state",
-   "militarySpending": [
-    [
-     2016,
-     3.1
-    ],
-    [
-     2017,
-     2.9
-    ],
-    [
-     2018,
-     2.9
-    ],
-    [
-     2019,
-     3.2
-    ],
-    [
-     2020,
-     4.2
-    ]
-   ],
    "personnel": {
     "low": 50000,
     "high": 50000,
@@ -4229,28 +1398,6 @@
   },
   "HRV": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     1.7
-    ],
-    [
-     2024,
-     1.9
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 15000,
     "high": 15000,
@@ -4260,28 +1407,6 @@
   },
   "CIV": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.1
-    ],
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     0.9
-    ],
-    [
-     2023,
-     0.9
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 30000,
@@ -4291,28 +1416,6 @@
   },
   "CRI": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.7
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 15000,
@@ -4322,28 +1425,6 @@
   },
   "COD": {
    "governmentType": "semi-presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.7
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 100000,
     "high": 150000,
@@ -4353,28 +1434,6 @@
   },
   "COG": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.8
-    ],
-    [
-     2021,
-     2.4
-    ],
-    [
-     2022,
-     1.8
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 12000,
     "high": 14000,
@@ -4384,7 +1443,6 @@
   },
   "COM": {
    "governmentType": "federal presidential republic",
-   "militarySpending": [],
    "personnel": {
     "low": 600,
     "high": 600,
@@ -4394,28 +1452,6 @@
   },
   "COL": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     3.4
-    ],
-    [
-     2021,
-     3.2
-    ],
-    [
-     2022,
-     3
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     3.4
-    ]
-   ],
    "personnel": {
     "low": 260000,
     "high": 260000,
@@ -4425,28 +1461,6 @@
   },
   "CHN": {
    "governmentType": "communist party-led state",
-   "militarySpending": [
-    [
-     2020,
-     1.7
-    ],
-    [
-     2021,
-     1.5
-    ],
-    [
-     2022,
-     1.5
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 2000000,
     "high": 2000000,
@@ -4456,38 +1470,14 @@
   },
   "MAC": {
    "governmentType": "executive-led limited democracy; a special administrative region of the People's Republic of China",
-   "militarySpending": [],
    "personnel": null
   },
   "HKG": {
    "governmentType": "presidential limited democracy; a special administrative region of the People's Republic of China",
-   "militarySpending": [],
    "personnel": null
   },
   "CHL": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 70000,
     "high": 70000,
@@ -4497,28 +1487,6 @@
   },
   "TCD": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.9
-    ],
-    [
-     2021,
-     2.5
-    ],
-    [
-     2022,
-     2.6
-    ],
-    [
-     2023,
-     2.9
-    ],
-    [
-     2024,
-     3
-    ]
-   ],
    "personnel": {
     "low": 35000,
     "high": 40000,
@@ -4528,28 +1496,6 @@
   },
   "CAF": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.8
-    ],
-    [
-     2021,
-     1.8
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     1.8
-    ],
-    [
-     2024,
-     2.5
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 15000,
@@ -4559,28 +1505,6 @@
   },
   "CPV": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.5
-    ],
-    [
-     2021,
-     0.5
-    ],
-    [
-     2022,
-     0.5
-    ],
-    [
-     2023,
-     0.6
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 1000,
     "high": 1500,
@@ -4590,28 +1514,6 @@
   },
   "CAN": {
    "governmentType": "federal parliamentary democracy (Parliament of Canada) under a constitutional monarchy; a Commonwealth realm; federal and state authorities and responsibilities regulated in constitution",
-   "militarySpending": [
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.3
-    ],
-    [
-     2024,
-     1.5
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 75000,
     "high": 75000,
@@ -4621,28 +1523,6 @@
   },
   "CMR": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1
-    ],
-    [
-     2021,
-     1
-    ],
-    [
-     2022,
-     1
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 40000,
     "high": 50000,
@@ -4652,28 +1532,6 @@
   },
   "KHM": {
    "governmentType": "parliamentary constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     2.3
-    ],
-    [
-     2021,
-     2.3
-    ],
-    [
-     2022,
-     2.1
-    ],
-    [
-     2023,
-     1.5
-    ],
-    [
-     2024,
-     1.5
-    ]
-   ],
    "personnel": {
     "low": 200000,
     "high": 200000,
@@ -4683,28 +1541,6 @@
   },
   "MMR": {
    "governmentType": "military regime",
-   "militarySpending": [
-    [
-     2019,
-     4.1
-    ],
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     3.5
-    ],
-    [
-     2022,
-     3.6
-    ],
-    [
-     2023,
-     3.9
-    ]
-   ],
    "personnel": {
     "low": 150000,
     "high": 150000,
@@ -4714,28 +1550,6 @@
   },
   "BDI": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.1
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2.6
-    ],
-    [
-     2023,
-     3
-    ],
-    [
-     2024,
-     3.5
-    ]
-   ],
    "personnel": {
     "low": 25000,
     "high": 30000,
@@ -4745,28 +1559,6 @@
   },
   "BFA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     2.4
-    ],
-    [
-     2021,
-     2.4
-    ],
-    [
-     2022,
-     2.9
-    ],
-    [
-     2023,
-     4
-    ],
-    [
-     2024,
-     4.5
-    ]
-   ],
    "personnel": {
     "low": 20000,
     "high": 20000,
@@ -4776,28 +1568,6 @@
   },
   "BGR": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.6
-    ],
-    [
-     2022,
-     1.6
-    ],
-    [
-     2023,
-     1.9
-    ],
-    [
-     2024,
-     2
-    ],
-    [
-     2025,
-     2.1
-    ]
-   ],
    "personnel": {
     "low": 28000,
     "high": 28000,
@@ -4807,28 +1577,6 @@
   },
   "BRN": {
    "governmentType": "absolute monarchy or sultanate",
-   "militarySpending": [
-    [
-     2019,
-     3.1
-    ],
-    [
-     2020,
-     3.7
-    ],
-    [
-     2021,
-     3.1
-    ],
-    [
-     2022,
-     2.6
-    ],
-    [
-     2023,
-     3
-    ]
-   ],
    "personnel": {
     "low": 7000,
     "high": 7000,
@@ -4838,28 +1586,6 @@
   },
   "BRA": {
    "governmentType": "federal presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.1
-    ],
-    [
-     2024,
-     1.1
-    ]
-   ],
    "personnel": {
     "low": 360000,
     "high": 360000,
@@ -4869,28 +1595,6 @@
   },
   "BWA": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     3
-    ],
-    [
-     2021,
-     3
-    ],
-    [
-     2022,
-     2.8
-    ],
-    [
-     2023,
-     2.6
-    ],
-    [
-     2024,
-     3
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -4900,28 +1604,6 @@
   },
   "BIH": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.9
-    ],
-    [
-     2021,
-     0.9
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.8
-    ],
-    [
-     2024,
-     0.8
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -4931,28 +1613,6 @@
   },
   "BOL": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.4
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.3
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.2
-    ]
-   ],
    "personnel": {
     "low": 30000,
     "high": 35000,
@@ -4962,7 +1622,6 @@
   },
   "BTN": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [],
    "personnel": {
     "low": 7000,
     "high": 8000,
@@ -4972,28 +1631,6 @@
   },
   "BEN": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.5
-    ],
-    [
-     2021,
-     0.7
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.5
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 12000,
@@ -5003,28 +1640,6 @@
   },
   "BLZ": {
    "governmentType": "parliamentary democracy (National Assembly) under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.3
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     0.9
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 1500,
     "high": 1500,
@@ -5034,28 +1649,6 @@
   },
   "BEL": {
    "governmentType": "federal parliamentary democracy under a constitutional monarchy",
-   "militarySpending": [
-    [
-     2021,
-     1.1
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1.3
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 23000,
     "high": 23000,
@@ -5065,28 +1658,6 @@
   },
   "BLR": {
    "governmentType": "presidential republic in name, although in fact a dictatorship",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.7
-    ],
-    [
-     2023,
-     1.8
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 50000,
     "high": 60000,
@@ -5096,28 +1667,6 @@
   },
   "BRB": {
    "governmentType": "parliamentary republic; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     0.9
-    ],
-    [
-     2021,
-     0.9
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.7
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 600,
     "high": 600,
@@ -5127,28 +1676,6 @@
   },
   "BGD": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     1.3
-    ],
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.1
-    ],
-    [
-     2023,
-     1
-    ],
-    [
-     2024,
-     0.9
-    ]
-   ],
    "personnel": {
     "low": 170000,
     "high": 170000,
@@ -5158,28 +1685,6 @@
   },
   "BHR": {
    "governmentType": "constitutional monarchy",
-   "militarySpending": [
-    [
-     2020,
-     4.2
-    ],
-    [
-     2021,
-     3.6
-    ],
-    [
-     2022,
-     3.2
-    ],
-    [
-     2023,
-     3.2
-    ],
-    [
-     2024,
-     3
-    ]
-   ],
    "personnel": {
     "low": 10000,
     "high": 10000,
@@ -5189,28 +1694,6 @@
   },
   "BHS": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     0.9
-    ],
-    [
-     2021,
-     0.9
-    ],
-    [
-     2022,
-     0.8
-    ],
-    [
-     2023,
-     0.8
-    ],
-    [
-     2024,
-     0.7
-    ]
-   ],
    "personnel": {
     "low": 1500,
     "high": 1800,
@@ -5220,28 +1703,6 @@
   },
   "AZE": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     5
-    ],
-    [
-     2021,
-     5
-    ],
-    [
-     2022,
-     4.5
-    ],
-    [
-     2023,
-     4.5
-    ],
-    [
-     2024,
-     5.1
-    ]
-   ],
    "personnel": {
     "low": 100000,
     "high": 100000,
@@ -5251,28 +1712,6 @@
   },
   "AUT": {
    "governmentType": "federal parliamentary republic",
-   "militarySpending": [
-    [
-     2020,
-     0.7
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.7
-    ],
-    [
-     2023,
-     0.9
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 22000,
     "high": 22000,
@@ -5282,28 +1721,6 @@
   },
   "AUS": {
    "governmentType": "federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 60000,
     "high": 60000,
@@ -5313,28 +1730,6 @@
   },
   "IOA": {
    "governmentType": "federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [
-    [
-     2020,
-     2
-    ],
-    [
-     2021,
-     2
-    ],
-    [
-     2022,
-     2
-    ],
-    [
-     2023,
-     2
-    ],
-    [
-     2024,
-     2
-    ]
-   ],
    "personnel": {
     "low": 60000,
     "high": 60000,
@@ -5344,43 +1739,18 @@
   },
   "HMD": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": null
   },
   "NFK": {
    "governmentType": "administered as an overseas territory of Australia",
-   "militarySpending": [],
    "personnel": null
   },
   "ATC": {
    "governmentType": null,
-   "militarySpending": [],
    "personnel": null
   },
   "ARM": {
    "governmentType": "parliamentary democracy; note - constitutional changes adopted in December 2015 transformed the government to a parliamentary system",
-   "militarySpending": [
-    [
-     2020,
-     5
-    ],
-    [
-     2021,
-     4.4
-    ],
-    [
-     2022,
-     4.3
-    ],
-    [
-     2023,
-     5.5
-    ],
-    [
-     2024,
-     5.5
-    ]
-   ],
    "personnel": {
     "low": 40000,
     "high": 50000,
@@ -5390,28 +1760,6 @@
   },
   "ARG": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     0.8
-    ],
-    [
-     2021,
-     0.8
-    ],
-    [
-     2022,
-     0.6
-    ],
-    [
-     2023,
-     0.5
-    ],
-    [
-     2024,
-     0.6
-    ]
-   ],
    "personnel": {
     "low": 75000,
     "high": 75000,
@@ -5421,7 +1769,6 @@
   },
   "ATG": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": {
     "low": 300,
     "high": 300,
@@ -5431,28 +1778,6 @@
   },
   "AGO": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     1.5
-    ],
-    [
-     2021,
-     1.4
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.2
-    ],
-    [
-     2024,
-     1
-    ]
-   ],
    "personnel": {
     "low": 100000,
     "high": 100000,
@@ -5462,33 +1787,10 @@
   },
   "AND": {
    "governmentType": "parliamentary democracy (since March 1993) that retains its chiefs of state in the form of a co-principality; the two princes are the President of France and Bishop of Seu d'Urgell, Spain",
-   "militarySpending": [],
    "personnel": null
   },
   "DZA": {
    "governmentType": "presidential republic",
-   "militarySpending": [
-    [
-     2020,
-     6.7
-    ],
-    [
-     2021,
-     5.6
-    ],
-    [
-     2022,
-     4.8
-    ],
-    [
-     2023,
-     8
-    ],
-    [
-     2024,
-     8
-    ]
-   ],
    "personnel": {
     "low": 200000,
     "high": 200000,
@@ -5498,28 +1800,6 @@
   },
   "ALB": {
    "governmentType": "parliamentary republic",
-   "militarySpending": [
-    [
-     2021,
-     1.2
-    ],
-    [
-     2022,
-     1.2
-    ],
-    [
-     2023,
-     1.7
-    ],
-    [
-     2024,
-     1.7
-    ],
-    [
-     2025,
-     2
-    ]
-   ],
    "personnel": {
     "low": 7500,
     "high": 7500,
@@ -5529,28 +1809,6 @@
   },
   "AFG": {
    "governmentType": "theocratic; the United States does not recognize the Taliban Government",
-   "militarySpending": [
-    [
-     2015,
-     2.9
-    ],
-    [
-     2016,
-     3.1
-    ],
-    [
-     2017,
-     3.3
-    ],
-    [
-     2018,
-     3.2
-    ],
-    [
-     2019,
-     3.3
-    ]
-   ],
    "personnel": {
     "low": 190000,
     "high": 190000,
@@ -5560,12 +1818,10 @@
   },
   "SXM": {
    "governmentType": "parliamentary democracy under a constitutional monarchy",
-   "militarySpending": [],
    "personnel": null
   },
   "TUV": {
    "governmentType": "parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
-   "militarySpending": [],
    "personnel": null
   }
  }
